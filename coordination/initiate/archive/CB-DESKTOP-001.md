@@ -1,0 +1,4 @@
+# CB-DESKTOP-001 • Desktop GitHub checkout
+COMPLETE • CHATGPT • Setetchie • 2026-12-18T17:58:44 Mountain
+Setetchie/gielinor-cardbound, development/waystone from agent/v45-owner-retest 44361ceda14612b07ca32ea5a4db723774ec0816. No active PR. Supersedes historical CB-PR5-PUBLISH-006 for this working branch only. CB-GREENWAKE-ART-002 is the validated source. Preserve the old envelope and earlier desktop records.
+Use the GitHub checkout for app development. Apply verified Waystone changes, retain repository-only files, verify regression coverage and use desktop storage only. AGENTS.md, protocol, OPS-002 and user direction govern. No changes to balance or saves. No deployment or merge. Separate explicit authorization required for commit or push. Run full 1x then fresh 50x only on green. Record result and return to CHATGPT for review.
