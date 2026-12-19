@@ -1,0 +1,222 @@
+const {test,expect}=require('@playwright/test');
+const launch=async page=>{
+  await page.goto('/Greenwake.html');
+  await expect(page.locator('.gw-hero h1')).toHaveText('Greenwake');
+};
+test('Greenwake launch, catalog and region coverage stay local and error free',async({page})=>{
+  const errors=[],external=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().includes('127.0.0.1'))external.push(r.url())});
+  await launch(page);
+  const routes=page.locator('.gw-places > .gw-place');
+  await expect(routes).toHaveCount(3);
+  const ids=[];
+  for(let i=0;i<3;i++){
+    await routes.nth(i).click();
+    ids.push(...await page.locator('.gw-open').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('onclick').split("'")[1])));
+    await page.getByRole('button',{name:/All routes/}).click();
+  }
+  expect(ids.sort()).toEqual(await page.evaluate(()=>A.map(a=>a.id).sort()));
+  await page.getByRole('button',{name:/Field guide/}).click();
+  await expect(page.locator('.gw-book .gw-art')).toHaveCount(50);
+  await page.getByRole('button',{name:'Missing',exact:true}).click();
+  await expect(page.locator('.gw-book .gw-art')).toHaveCount(38);
+  await page.getByRole('button',{name:/Ironbark Tree/}).click();
+  await expect(page.locator('.gw-detail')).toContainText('Wayfarer');
+  await page.getByRole('button',{name:/Visit Greenwake/}).click();
+  await expect(page.locator('.gw-detail')).toContainText('Browse packs');
+  await expect(page.locator('.gw-progress')).toContainText('Next at level 15');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  expect(external).toEqual([]);
+  expect(errors).toEqual([]);
+});
+test('Each habitat starts an owned activity, preserves its gate and settles after reload',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-12-18T20:00:00Z'));
+  await launch(page);
+  for(const [name,id] of [['Woodcutting','greenwake_sapling'],['Mining','softstone_outcrop'],['Fishing','silverfin_shoal'],['Combat','bramble_rat'],['Sailing','greenwake_harbor_deliveries'],['Huntsmanship','hunt_frontier_vermin']]){
+    await page.locator('.gw-skills button').filter({hasText:name}).click();
+    await page.locator('.gw-open').first().click();
+    await page.locator('.gw-detail > button').click();
+    expect(await page.evaluate(()=>s.idle.activityId)).toBe(id);
+    await page.getByRole('button',{name:/All routes/}).click();
+  }
+  const before=await page.evaluate(()=>{
+    gw.begin('greenwake_coastal_soundings');
+    const a=A.find(a=>a.id===s.idle.activityId);
+    s.idle.lastTick=Date.now()-cycleSeconds(a)*1000-2;
+    save();return [a.id,s.actions,s.points];
+  });
+  expect(before[0]).toBe('hunt_frontier_vermin');
+  await page.reload();
+  const after=await page.evaluate(()=>{cbIdleEngine.settle(false);return [s.actions,s.points]});
+  expect(after[0]).toBe(before[1]+1);
+  expect(after[1]).toBeGreaterThan(before[2]);
+});
+test('Original pack offers consume the listed price, reveal illustrated cards and persist',async({page})=>{
+  await launch(page);
+  await page.locator('.v44-nav').getByRole('button',{name:/Packs/}).click();
+  const offers=page.locator('.gw-task');
+  await expect(offers).toHaveCount(3);
+  await expect(offers.last().getByRole('button')).toBeDisabled();
+  await offers.first().locator('summary').click();
+  await expect(offers.first()).toContainText('Common · 76%');
+  await page.getByRole('button',{name:'Open Wayfarer'}).click();
+  await page.locator('#packTap').click();
+  await expect(page.locator('.reveal-card .gw-art')).toBeVisible();
+  for(let i=0;i<3;i++)await page.locator('#packTap').click();
+  await expect(page.locator('.result-card')).toHaveCount(3);
+  await page.getByText('Add to Bank').click();
+  await page.reload();
+  expect(await page.evaluate(()=>[s.points,s.packs])).toEqual([2600,1]);
+});
+
+
+test('Exploration stays committed after reload, reveals once and remembers explored locations',async({page})=>{
+  const start=Date.parse('2026-12-18T20:00:00Z');
+  await page.clock.setFixedTime(start);
+  await launch(page);
+  await page.locator('.v44-nav').getByRole('button',{name:/World/}).click();
+  await page.getByRole('button',{name:'Location Exploration'}).click();
+  await expect(page.getByText('Starshard Vault')).toHaveCount(0);
+  await page.getByRole('button',{name:/Cut-stone Descent/}).click();
+  await page.getByRole('button',{name:'Begin Exploration'}).click();
+  await expect(page.getByRole('button',{name:'Begin Exploration'})).toBeDisabled();
+  await page.clock.setFixedTime(start+3600001);
+  await page.reload();
+  await expect(page.getByText(/Past the midpoint/)).toBeVisible();
+  await page.clock.setFixedTime(start+7200001);
+  await page.reload();
+  await expect(page.locator('.gw-reveal')).toContainText('Starshard Vault');
+  await page.getByRole('button',{name:'Record in journal'}).click();
+  await page.reload();
+  await expect(page.locator('.gw-reveal')).toHaveCount(0);
+  await page.locator('.v44-nav').getByRole('button',{name:/World/}).click();
+  await page.getByRole('button',{name:'Location Exploration'}).click();
+  await expect(page.getByRole('button',{name:/Starshard Vault/})).toBeVisible();
+});
+
+
+test('A saved field loadout can be applied before starting and the prototype save survives',async({page})=>{
+  await page.goto('/');
+  await page.evaluate(()=>{s.points=54321;save()});
+  await launch(page);
+  await page.evaluate(()=>{
+    s.owned.ashwood_bow=1;
+    s.loadoutPresets=[{name:'Forest bow',id:'test',equipment:{...s.equipped,weapon:'ashwood_bow'}}];
+    save();
+  });
+  await page.locator('.gw-skills button').filter({hasText:'Combat'}).click();
+  await page.getByRole('button',{name:/Bramble Rat/}).click();
+  await page.locator('.gw-kit summary').click();
+  await page.getByRole('button',{name:'Equip Forest bow'}).click();
+  await expect(page.locator('.gw-kit summary')).toContainText('Ashwood Bow');
+  await page.getByRole('button',{name:'Start activity'}).click();
+  expect(await page.evaluate(()=>[s.equipped.weapon,s.idle.activityId])).toEqual(['ashwood_bow','bramble_rat']);
+  await page.goto('/');
+  expect(await page.evaluate(()=>[s.points,!!s.originalModeInitialized])).toEqual([54321,false]);
+});
+
+test('Original activity gates agree with route levels and Forge preserves earlier balances once',async({page})=>{
+  await launch(page);
+  await page.evaluate(()=>{nav('Activity');cbOwnerSkill('Gathering');cbOwnerSubset('Woodcutting')});
+  const rows=page.locator('.cb-owner-activity');
+  const sapling=rows.filter({hasText:'Greenwake Sapling'});
+  await expect(sapling).toContainText('Requires Gathering Level 1');
+  await expect(sapling.getByRole('button')).toBeEnabled();
+  await expect(rows.filter({hasText:'Ironbark Tree'})).toContainText('Requires Gathering Level 15');
+  await page.evaluate(()=>{nav('Forge')});
+  await expect(page.locator('body')).toContainText('0 Pristine Fragments');
+  await page.evaluate(()=>{s.foilFragments={Common:4,Rare:2};save()});
+  for(let pass=0;pass<2;pass++){
+    await page.reload();
+    await page.evaluate(()=>nav('Forge'));
+    await expect(page.locator('body')).toContainText('6 Pristine Fragments');
+    expect(await page.evaluate(()=>s.greenwakeLegacyFoilFragments)).toEqual({Common:4,Rare:2});
+  }
+});
+
+test('Active trials cap pledges at two and keep only Perfect favor on departure',async({page})=>{
+  await launch(page);
+  await page.evaluate(()=>nav('Ascendants'));
+  const domains=page.locator('.gw-book article');
+  await expect(domains).toHaveCount(8);
+  await domains.nth(1).getByText('Test Perfect').click();
+  for(let i=0;i<2;i++)await domains.nth(i).getByText('Pledge').click();
+  await expect(domains.nth(2).getByText('Pledge')).toBeDisabled();
+  const answers=['Hammer','Hatchet','Chart','Tracks','Pick','Bow','Rod','Journal'];
+  const situations=['Tempering a blade','A windfall in the grove','The tide turns','A faint trail','Light in the depths','A distant target','The silver run','A new discovery'];
+  for(let i=0;i<2;i++){
+    await domains.nth(i).getByText('Play trial').click();
+    for(let step=0;step<3;step++){
+      const question=await page.locator('.gw-hero h1').innerText();
+      await page.getByRole('button',{name:answers[situations.indexOf(question)],exact:true}).click();
+    }
+    await expect(domains.nth(i)).toContainText('15/100');
+  }
+  page.once('dialog',dialog=>dialog.accept());
+  for(let i=0;i<2;i++)await domains.nth(i).getByText('Leave').click();
+  await page.reload();
+  await page.evaluate(()=>nav('Ascendants'));
+  await expect(domains.first()).toContainText('0/100');
+  await expect(domains.nth(1)).toContainText('15/100');
+  expect(await page.evaluate(()=>C.length)).toBe(50);
+});
+
+test('Bramblefox tracking reaches the existing test pet journal, and routes have no legacy titles',async({page})=>{
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await launch(page);
+  await page.getByRole('button',{name:/Bramblefox trail/}).click();
+  page.on('dialog',dialog=>dialog.accept());
+  for(const name of ['Track','Stalk','Hunt'])await page.getByRole('button',{name,exact:true}).click();
+  expect(await page.evaluate(()=>JSON.parse(localStorage.cbV44Hunt).bramblefox)).toBe('completed');
+  await page.getByRole('button',{name:/Pet journal/}).click();
+  await expect(page.getByRole('button',{name:'Unlock in Store'})).toBeVisible();
+  for(const tab of ['Home','Activity','World','Packs','Collection','Bank','Forge','Pets','Ascendants','Community','Store','Settings']){
+    await page.evaluate(t=>nav(t),tab);
+    await expect(page.locator('body')).not.toContainText(/Gielinor|RuneScape|Jagex|\bSlayer\b|Woodcraft|Prismatic Essence|undefined|NaN|\[object Object\]/i);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});
+
+test('Illustrated atlas supports direct jumping, drag, discovery and region navigation',async({page})=>{
+  await launch(page);
+  await page.evaluate(()=>nav('World'));
+  const map=page.locator('.cb-owner-map');
+  await expect(map.locator('.gw-pin')).toHaveCount(6);
+  await page.getByRole('button',{name:'Coast',exact:true}).click();
+  const port=map.getByRole('button',{name:/Glasswater Coast/});
+  await expect(port).toBeInViewport({ratio:.9});
+  const before=await map.evaluate(el=>[el.scrollLeft,el.scrollTop]);
+  const r=await port.boundingBox();
+  await page.mouse.move(r.x+15,r.y+20);
+  await page.mouse.down();
+  await page.mouse.move(r.x+85,r.y+60,{steps:5});
+  await page.mouse.up();
+  expect(await map.evaluate(el=>[el.scrollLeft,el.scrollTop])).toEqual([before[0]-70,before[1]-40]);
+  await map.getByRole('button',{name:/Saltwind Passage/}).click();
+  await expect(page.getByRole('button',{name:'Begin Exploration'})).toBeVisible();
+  await page.getByRole('button',{name:'Map',exact:true}).click();
+  await page.getByRole('button',{name:'Caverns',exact:true}).click();
+  await map.getByRole('button',{name:/Oldwatch Depths/}).click();
+  await expect(page.locator('.gw-hero')).toContainText('Oldwatch Depths');
+  await expect(page.locator('.gw-task').first()).toContainText('Softstone Outcrop');
+});
+
+test('Original test trade shows Greenwake gear, preserves inventory and isolates prototype offers',async({page})=>{
+  await launch(page);
+  const before=await page.evaluate(()=>{
+    localStorage.cbV44Social=JSON.stringify({offers:[]});
+    nav('Community');return JSON.stringify(s.owned);
+  });
+  await page.getByRole('button',{name:'Requests',exact:true}).click();
+  const offer=page.locator('.cb-trade-detail').first();
+  await offer.locator('summary').click();
+  await expect(offer.locator('ul').first()).toContainText('1 × Field Blade (Standard)');
+  await expect(offer.locator('ul').last()).toContainText('1 × Ashwood Bow (Standard)');
+  await offer.getByRole('button',{name:'Counter'}).click();
+  expect(await page.evaluate(()=>JSON.stringify(s.owned))).toBe(before);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.cbV44Social).offers)).toEqual([]);
+});
+

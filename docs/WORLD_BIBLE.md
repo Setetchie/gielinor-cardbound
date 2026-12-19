@@ -176,7 +176,7 @@ Working names only.
 Prototype mechanics become part of the Binding fiction:
 
 - Duplicate normal cards → **Essence Fragments** by rarity.
-- Duplicate Perfect/Foil cards → **Prismatic Essence**.
+- Duplicate Perfect/Foil cards → **Pristine Fragments**.
 - Enough fragments can be recombined into a chosen category within the same rarity, subject to balancing.
 - Target crafting should reduce bad-luck frustration without replacing pack discovery.
 

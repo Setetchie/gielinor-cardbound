@@ -56,10 +56,10 @@ test('Skilling menu presents Skills and their subset masteries', async ({ page }
   await fresh(page);
   await openTab(page, 'Activity');
   await page.getByRole('button',{name:/Skilling/i}).click();
+  await page.getByRole('button',{name:/Gathering/i}).click();
   for (const subset of ['Woodcutting','Mining','Fishing']) await expect(page.getByRole('button', { name: new RegExp(subset, 'i') })).toBeVisible();
   await page.getByRole('button',{name:/Woodcutting/i}).click();
-  await page.getByRole('button',{name:/Woodcutting/i}).last().click();
-  await expect(page.getByRole('button',{name:/Back to Woodcutting/i})).toBeVisible();
+  await expect(page.getByRole('button',{name:/Back to Gathering/i})).toBeVisible();
   await expect(page.getByText(/XP \/ action/i).first()).toBeVisible();
 });
 

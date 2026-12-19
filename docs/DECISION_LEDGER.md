@@ -57,7 +57,7 @@ Every durable entry must include: Decision ID; system/category; decision; status
 | MON-001 | Monetization/idle | Paid convenience may add offline accumulation capacity, never superior equal-time reward/progression rates or direct XP/hr, Pack Points/hr, speed, odds, or power. | `CURRENT` | Architecture idle guardrails; v44 monetization principle | Supersedes/rejects older paid-rate proposals | Product guardrail | Exact packaging is `MON-002`. |
 | MON-002 | Monetization/idle | Exact idle windows, extensions, limits, and pricing remain tuning work. | `BALANCE` | `docs/ARCHITECTURE_DECISIONS.md` | None | Not finalized | Must obey `MON-001`. |
 | TERM-001 | Terminology | Vault, Bindery, and rarity-specific Essence Fragments are working/historical UI terms. | `SUPERSEDED` | `docs/WORLD_BIBLE.md` §§11–12 | Superseded by `TERM-002` | Historical/world context | Lowercase “vault” may remain visual flavor. |
-| TERM-002 | Terminology/economy | Current UI terms: Bank, Forge, universal normal Fragments, Prismatic Essence, and Star Fragments. | `CURRENT` | Design board E2/F1–F4; v44 review board §5 | Supersedes `TERM-001` | Accepted v44 terminology | Exact costs are balance work. |
+| TERM-002 | Terminology/economy | v44 UI terms: Bank, Forge, universal normal Fragments, Prismatic Essence, and Star Fragments. | `PARTIALLY SUPERSEDED by TERM-003` | Design board E2/F1–F4; v44 review board §5 | Supersedes `TERM-001` | Accepted v44 terminology | Exact costs are balance work. |
 | TERM-003 | Terminology/economy | Current player-facing Forge currencies are universal normal Fragments, Pristine Fragments for Foil/Perfect duplicates, and Star Fragments. | `CURRENT` | Setetchie's v45 owner feedback `V45-OWNER-010`; Setetchie's 2026-08-20 instruction to freeze and begin implementation | Supersedes the `Prismatic Essence` portion of `TERM-002`; retains Bank, Forge, universal Fragments, and Star Fragments | Approved for the next scoped implementation batch | Exact conversion yields, costs, odds, and Star Fragment effects remain `BALANCE`; do not invent them. |
 | PET-001 | Pets/Companions | Final XP, milestones, duplicate conversion, Codex treatment, equipment requirements, pack ownership behavior, and architecture require explicit reconciliation. | `OPEN` | Known continuity conflict; partial v43/v44 coverage | None | QA fixtures exist; final design incomplete | Do not promote QA-only names/rates/values. |
 | PET-002 | Pets/DLC | Exact Pet XP curves, milestones, drop rates, DLC price, and rewards are not final. | `BALANCE` | v43 navigation scope/interface coverage | None | Provisional QA only | Does not resolve `PET-001`. |
@@ -95,3 +95,13 @@ This seed is not complete reconciliation. Before changing an unaudited system: i
 - Open decision IDs/blockers
 - Prohibitions: do not merge PR #5; do not run 50× before green 1×; do not infer unresolved decisions
 - One concrete next action
+
+### 2026-12-18 • V45-OWNER-010 implementation note
+TERM-003 supersedes only the premium currency name in TERM-002. Historical feedback retains its original wording. Design F2–F4 describe the selection preview. Costs, final effects and spending remain pending Setetchie. Legacy rarity amounts contribute to one displayed total without a save rewrite. New normal credits use fragments.universal. Foil credits keep the foilFragments storage key. Existing one-per-copy test yields are unchanged and provisional. Store fixtures remain separate from earned balances. Only the test Star balance is shown because no earned Star source is configured. Validate migration and spending before release.
+
+### December 18, 2026 • Original owner preview
+
+- CURRENT • Setetchie requested an environment and skill theme, coding before the next owner review. Preserve accepted gameplay and keep commercial deployment separate.
+- OPEN • Greenwake Frontier, Oldwatch Depths and Glasswater Coast are playable groupings for review. Their names, location order, final availability and art are provisional. See GREENWAKE_VISUAL_BIBLE.md.
+- BALANCE • Existing prototype rates and a two-hour exploration fixture are test inputs only. Discovery records locations without new payouts. Sample allegiance favor uses the existing test increment of five per success. No sample binding enters the live pack pool.
+- OPEN • Final Pet roster, paid entitlements, Forge costs, trading service, final brand and full regional unlock schedule remain unresolved. ALPHA-001 continues to apply.

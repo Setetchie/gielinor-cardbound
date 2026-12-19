@@ -44,11 +44,11 @@
 - **LOCKED:** Collection card grid should use smaller/icon-forward cards. Tap reveals detailed card information including pull rates.
 - **LOCKED:** Card detail should show the foil version/treatment and counts for both Standard and Foil copies.
 - **LOCKED:** Collection retains the accepted filtering and Shredding tools.
-- **LOCKED:** Standard duplicate shredding produces universal normal Fragments; Foil duplicate shredding produces Prismatic Essence. Star Fragments remain the rare targeted-forge currency.
-- **LOCKED:** Forge testing must include normal Fragments, Prismatic Essence, and Star Fragments.
+- **LOCKED:** Standard duplicate shredding produces universal normal Fragments; Foil duplicate shredding produces Pristine Fragments (updated by TERM-003). Star Fragments remain the rare targeted-forge currency.
+- **LOCKED:** Forge testing must include normal Fragments, Pristine Fragments (updated by TERM-003), and Star Fragments.
 - **LOCKED:** Forging a card uses a card-reveal popup comparable to pack opening. A random forge starts on the card back and is tapped to reveal. No extra dramatic rarity reveal is required because the player selected the forge tier.
 - **LOCKED:** Standard Fragment forge creates a random eligible unowned card in the selected pool/tier; Star Fragment allows selecting an eligible unowned card; normal forge cannot create Foil.
-- **LOCKED:** Prismatic Essence creates/upgrades to the Foil version only for an already-owned eligible standard card and does not bypass progression eligibility.
+- **LOCKED:** Pristine Fragments (updated by TERM-003) creates/upgrades to the Foil version only for an already-owned eligible standard card and does not bypass progression eligibility.
 
 ## 6. Packs
 

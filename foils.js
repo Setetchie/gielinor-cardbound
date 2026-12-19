@@ -14,6 +14,7 @@ equip=function(id,foil){const c=B[id];if(!c?.slot)return;baseEquip(id);if(s.equi
 const baseUnequip=unequip;
 unequip=function(slot){baseUnequip(slot);delete s.equippedFoil[slot];save();};
 // Apply foil bonus to equipped gear power.
+if(typeof window.power!=="function")return;
 const oldPower=power;
 power=function(){return 5+Object.entries(s.equipped).filter(([,id])=>id).reduce((n,[slot,id])=>{const c=B[id];if(!c)return n;const mult=s.equippedFoil[slot]?1.05:1;return n+(c.power||0)*mult},0)};
 if(typeof stPower==='function'){window.stPower=function(st){return 5+Object.entries(s.equipped).filter(([slot,id])=>id&&slot!=='tool').reduce((n,[slot,id])=>{const c=B[id];if(!c)return n;const styleMult=(c.combatStyle||'Melee')===st?1:.25,foilMult=s.equippedFoil[slot]?1.05:1;return n+(c.power||0)*styleMult*foilMult},0)}}

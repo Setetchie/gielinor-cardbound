@@ -19,6 +19,7 @@ const replacements=[
  [/\bCollection\b/g,'Codex']
 ];
 function sanitize(root=document){
+  if(!root)return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   for(const n of nodes){let t=n.nodeValue;for(const [re,v] of replacements)t=t.replace(re,v);if(t!==n.nodeValue)n.nodeValue=t;}

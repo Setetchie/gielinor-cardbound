@@ -23,6 +23,7 @@ function collectionV12(){return `<div class="panel"><span class="eyebrow">COLLEC
 if(typeof cbCollection==='function')cbCollection=collectionV12;
 if(typeof collectionPage==='function')collectionPage=collectionV12;
 // Enhance Slayer page with onboarding explanation.
+if(typeof activityPage!=='function')return;
 const priorActivity=activityPage;
 activityPage=function(){const html=priorActivity();if(cb2State.root==='Slayer')return `<div class="panel cb12-slayer-help"><span class="eyebrow">SLAYER TRAINING</span><h3>Start at Slayer level 1</h3><p class="muted">Your starter Rat Slayer card is unlocked automatically. Slayer assignments can include ordinary monsters that have no Slayer level requirement; the level 5 Crawling hand is simply the first monster that specifically requires Slayer to damage.</p></div>${html}`;return html};
 save();render();

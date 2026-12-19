@@ -18,6 +18,8 @@
   localStorage.cardbound=localStorage.cardboundOriginal||'';
   const preserve=()=>{
     try{
+      // beforeunload and pagehide may both fire. The first call already restored the prototype.
+      if(localStorage.cardboundOriginalActive!=='1')return;
       localStorage.cardboundOriginal=localStorage.cardbound||'';
       localStorage.cardbound=localStorage.cardboundPrototypeBackup||'';
       localStorage.removeItem('cardboundOriginalActive');
