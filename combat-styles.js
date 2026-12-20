@@ -27,7 +27,7 @@ const oldFail=cb2FailText;cb2FailText=function(x){if(x.reqStyle)return `${x.reqS
 const oldEquip=equip;equip=function(id){const c=B[id];if(c?.reqStyle&&!meetsStyle(c))return toast(cb2FailText(c));if(c?.slot==='weapon')settleBeforeWeaponChange(id);oldEquip(id)};
 const oldUnequip=unequip;
 unequip=function(slot){if(slot==='weapon')settleBeforeWeaponChange(null);return oldUnequip(slot)};
-rewardFor=function(a){if(a.kind==='Combat'||a.kind==='Slayer'){const style=activeStyle(),hp=a.hp||50,build=stylePower(style),lvl=combatLevelFor(style);return Math.max(2,Math.round((hp/8)*(1+build/120+lvl/250)))}const tool=B[s.equipped.tool];return Math.max(1,Math.round(a.base*(1+(tool?.power||0)/20)))};
+rewardFor=function(a){if(a.kind==='Combat'||a.kind==='Slayer'){const style=activeStyle(),hp=a.hp||50,build=stylePower(style),lvl=combatLevelFor(style);return Math.max(2,Math.round((hp/8)*(1+build/120+lvl/250)))}const tool=B[s.equipped.tool];const power=tool?.specialty&&tool.specialty!==a.kind?0:tool?.power||0;return Math.max(1,Math.round(a.base*(1+power/20)))};
 cycleSeconds=function(a){if(a.kind==='Combat'||a.kind==='Slayer'){const style=activeStyle(),hp=a.hp||50,dps=Math.max(2.5,2.5+combatLevelFor(style)/12+stylePower(style)/18);return Math.max(3,Math.round(hp/dps))}return Math.max(4,Math.round(5+(a.reqLevel||1)/8))};
 const baseAct=act;act=function(id){const a=A.find(x=>x.id===id);if(!a||!own(id)||!cb2Meets(a))return baseAct(id);if(a.kind==='Combat'||a.kind==='Slayer'){const n=rewardFor(a),style=activeStyle();s.points+=n;s.actions++;awardCombatXP(a,style,encounterXP(a));save();render();toast(`+${n} points • ${style} XP`);return}baseAct(id)};
 // Keep the existing cycle reward and advance the parent and only the active mastery.

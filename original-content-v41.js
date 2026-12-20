@@ -2,8 +2,8 @@
 (function(){
 if(!window.CARDBOUND_ORIGINAL_MODE)return;
 window.CARDBOUND_VERSION='v41-original';
-window.CARDBOUND_BUILD='2026-08-14.2028-MDT';
-window.CARDBOUND_BUILD_NOTE='Greenwake original-IP vertical slice development mode';
+window.CARDBOUND_BUILD='2026.12.19 Regional Trails';
+window.CARDBOUND_BUILD_NOTE='Greenwake · Regional Trails playtest';
 window.CARDBOUND_ORIGINAL_REGION='Greenwake Frontier';
 
 const cards=[];
@@ -60,6 +60,7 @@ add('charting_table','Charting Table','Sailing Facility',null,'Rare','🗺️',0
 ].forEach(([id,name,cat,level,rarity,base,diff,reqCards,icon])=>add(id,name,'Sailing',null,rarity,icon,0,{kind:'Sailing',reqSkill:'Sailing',reqLevel:level,sailingCategory:cat,base,diff,reqCards}));
 
 // Replace live registries only after all prototype content modules have registered.
+regional.expand(cards,add);
 C.splice(0,C.length,...cards);
 for(const k of Object.keys(B))delete B[k];
 for(const c of C)B[c.id]=c;
@@ -99,6 +100,10 @@ if(!s.originalModeInitialized){
 if(s.foilFragments && typeof s.foilFragments==='object'){
   s.greenwakeLegacyFoilFragments??={...s.foilFragments};
   s.foilFragments=Object.values(s.foilFragments).reduce((sum,n)=>sum+(Number.isSafeInteger(Number(n))&&Number(n)>=0?Number(n):0),0);
+}
+if(s.equipped.ammo==='field_quiver'){
+  if(!s.equipped.shield){s.equipped.shield='field_quiver';if(s.equippedFoil)s.equippedFoil.shield=!!s.equippedFoil.ammo}
+  s.equipped.ammo=null;if(s.equippedFoil)delete s.equippedFoil.ammo;
 }
 for(const c of C)if(s.owned[c.id]==null)s.owned[c.id]=0;
 

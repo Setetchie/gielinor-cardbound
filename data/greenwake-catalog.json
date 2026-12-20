@@ -7,11 +7,14 @@
     "level": null,
     "requires": [],
     "starter": true,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "ironbound_buckler",
@@ -21,11 +24,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "wayfarer_mail",
@@ -35,11 +41,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "wayfarer_greaves",
@@ -49,11 +58,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "ashwood_bow",
@@ -63,25 +75,31 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "field_quiver",
     "name": "Field Quiver",
     "rarity": "Common",
-    "role": "Equipment / ammo",
+    "role": "Equipment / shield",
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "trailhide_jerkin",
@@ -91,11 +109,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "trailhide_leggings",
@@ -105,11 +126,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "binder_rod",
@@ -119,11 +143,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "emberglass_focus",
@@ -133,11 +160,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "sigilweave_robe",
@@ -147,11 +177,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "sigilweave_wraps",
@@ -161,11 +194,14 @@
     "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
   },
   {
     "id": "woodcutter_hatchet",
@@ -175,11 +211,14 @@
     "level": null,
     "requires": [],
     "starter": true,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Greenwake Frontier · Woodcutting · Tool power 2"
   },
   {
     "id": "delvers_pick",
@@ -189,11 +228,14 @@
     "level": null,
     "requires": [],
     "starter": true,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Oldwatch Depths · Mining · Tool power 2"
   },
   {
     "id": "reedline_rod",
@@ -203,11 +245,14 @@
     "level": null,
     "requires": [],
     "starter": true,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Global · introduced in Glasswater Coast · Fishing · Tool power 2"
   },
   {
     "id": "deckhands_kit",
@@ -217,11 +262,14 @@
     "level": 1,
     "requires": [],
     "starter": true,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "salvage_winch",
@@ -231,11 +279,14 @@
     "level": 15,
     "requires": [],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "trawl_rig",
@@ -245,11 +296,14 @@
     "level": 25,
     "requires": [],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "charting_table",
@@ -259,151 +313,184 @@
     "level": 35,
     "requires": [],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "bramble_rat",
     "name": "Bramble Rat",
     "rarity": "Common",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": true,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "thornback_boar",
     "name": "Thornback Boar",
     "rarity": "Common",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "briarling",
     "name": "Briarling",
     "rarity": "Uncommon",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "mossfang_wolf",
     "name": "Mossfang Wolf",
     "rarity": "Uncommon",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "shardcrawler",
     "name": "Shardcrawler",
     "rarity": "Common",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "gloom_bat",
     "name": "Gloom Bat",
     "rarity": "Common",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "stonehide_mauler",
     "name": "Stonehide Mauler",
     "rarity": "Rare",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "reedjaw",
     "name": "Reedjaw",
     "rarity": "Common",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "tideclaw",
     "name": "Tideclaw",
     "rarity": "Uncommon",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "warden_of_oldwatch",
     "name": "Warden of Oldwatch",
     "rarity": "Rare",
     "role": "Combat",
-    "level": 1,
+    "level": null,
     "requires": [],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "greenwake_sapling",
@@ -413,11 +500,14 @@
     "level": 1,
     "requires": [],
     "starter": true,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "ironbark_tree",
@@ -427,11 +517,14 @@
     "level": 15,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "whisperwillow",
@@ -441,11 +534,14 @@
     "level": 30,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "gloamwood_tree",
@@ -455,11 +551,14 @@
     "level": 50,
     "requires": [],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "softstone_outcrop",
@@ -469,11 +568,14 @@
     "level": 1,
     "requires": [],
     "starter": true,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "ironvein",
@@ -483,11 +585,14 @@
     "level": 15,
     "requires": [],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "gloam_ore",
@@ -497,11 +602,14 @@
     "level": 30,
     "requires": [],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "starshard_node",
@@ -511,11 +619,14 @@
     "level": 55,
     "requires": [],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "silverfin_shoal",
@@ -525,11 +636,14 @@
     "level": 1,
     "requires": [],
     "starter": true,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "reedscale_pool",
@@ -539,11 +653,14 @@
     "level": 15,
     "requires": [],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "glasswater_eel",
@@ -553,11 +670,14 @@
     "level": 30,
     "requires": [],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "tideglass_school",
@@ -567,11 +687,14 @@
     "level": 50,
     "requires": [],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "hunt_frontier_vermin",
@@ -583,11 +706,14 @@
       "bramble_rat"
     ],
     "starter": true,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "hunt_fang_and_thorn",
@@ -600,11 +726,14 @@
       "mossfang_wolf"
     ],
     "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Greenwake Frontier"
   },
   {
     "id": "hunt_deep_delve",
@@ -617,11 +746,14 @@
       "stonehide_mauler"
     ],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "hunt_oldwatch_disturbance",
@@ -633,11 +765,14 @@
       "warden_of_oldwatch"
     ],
     "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Oldwatch Depths"
   },
   {
     "id": "greenwake_harbor_deliveries",
@@ -649,11 +784,14 @@
       "deckhands_kit"
     ],
     "starter": true,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "greenwake_coastal_soundings",
@@ -665,11 +803,14 @@
       "deckhands_kit"
     ],
     "starter": true,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "greenwake_driftwood_recovery",
@@ -681,11 +822,14 @@
       "salvage_winch"
     ],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "greenwake_glasswater_trawling",
@@ -697,11 +841,14 @@
       "trawl_rig"
     ],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
   },
   {
     "id": "greenwake_outer_reach_survey",
@@ -713,10 +860,2626 @@
       "charting_table"
     ],
     "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
     "packs": [
       "Wayfarer",
       "Binder",
       "Frontier"
-    ]
+    ],
+    "effect": "Regional · Glasswater Coast"
+  },
+  {
+    "id": "briarguard_sword",
+    "name": "Briarguard Sword",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "briarguard_bulwark",
+    "name": "Briarguard Bulwark",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "briarguard_helm",
+    "name": "Briarguard Helm",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "briarguard_cuirass",
+    "name": "Briarguard Cuirass",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "briarguard_greaves",
+    "name": "Briarguard Greaves",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "briarguard_sabatons",
+    "name": "Briarguard Sabatons",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "briarguard_torque",
+    "name": "Briarguard Torque",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "briarguard_mantle",
+    "name": "Briarguard Mantle",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "thornrunner_bow",
+    "name": "Thornrunner Bow",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "thornrunner_quiver",
+    "name": "Thornrunner Quiver",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "thornrunner_hood",
+    "name": "Thornrunner Hood",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "thornrunner_jerkin",
+    "name": "Thornrunner Jerkin",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "thornrunner_leggings",
+    "name": "Thornrunner Leggings",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "thornrunner_boots",
+    "name": "Thornrunner Boots",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "thornrunner_charm",
+    "name": "Thornrunner Charm",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "thornrunner_cloak",
+    "name": "Thornrunner Cloak",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "willowseer_staff",
+    "name": "Willowseer Staff",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "willowseer_focus",
+    "name": "Willowseer Focus",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "willowseer_circlet",
+    "name": "Willowseer Circlet",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "willowseer_robe",
+    "name": "Willowseer Robe",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "willowseer_wraps",
+    "name": "Willowseer Wraps",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "willowseer_slippers",
+    "name": "Willowseer Slippers",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "willowseer_pendant",
+    "name": "Willowseer Pendant",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "willowseer_veil",
+    "name": "Willowseer Veil",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "slatewarden_sword",
+    "name": "Slatewarden Sword",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "slatewarden_bulwark",
+    "name": "Slatewarden Bulwark",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "slatewarden_helm",
+    "name": "Slatewarden Helm",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "slatewarden_cuirass",
+    "name": "Slatewarden Cuirass",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "slatewarden_greaves",
+    "name": "Slatewarden Greaves",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "slatewarden_sabatons",
+    "name": "Slatewarden Sabatons",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "slatewarden_torque",
+    "name": "Slatewarden Torque",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "slatewarden_mantle",
+    "name": "Slatewarden Mantle",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "flintstrider_bow",
+    "name": "Flintstrider Bow",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "flintstrider_quiver",
+    "name": "Flintstrider Quiver",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "flintstrider_hood",
+    "name": "Flintstrider Hood",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "flintstrider_jerkin",
+    "name": "Flintstrider Jerkin",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "flintstrider_leggings",
+    "name": "Flintstrider Leggings",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "flintstrider_boots",
+    "name": "Flintstrider Boots",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "flintstrider_charm",
+    "name": "Flintstrider Charm",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "flintstrider_cloak",
+    "name": "Flintstrider Cloak",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "geodecaller_staff",
+    "name": "Geodecaller Staff",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "geodecaller_focus",
+    "name": "Geodecaller Focus",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "geodecaller_circlet",
+    "name": "Geodecaller Circlet",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "geodecaller_robe",
+    "name": "Geodecaller Robe",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "geodecaller_wraps",
+    "name": "Geodecaller Wraps",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "geodecaller_slippers",
+    "name": "Geodecaller Slippers",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "geodecaller_pendant",
+    "name": "Geodecaller Pendant",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "geodecaller_veil",
+    "name": "Geodecaller Veil",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "breakwater_sword",
+    "name": "Breakwater Sword",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "breakwater_bulwark",
+    "name": "Breakwater Bulwark",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "breakwater_helm",
+    "name": "Breakwater Helm",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "breakwater_cuirass",
+    "name": "Breakwater Cuirass",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "breakwater_greaves",
+    "name": "Breakwater Greaves",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "breakwater_sabatons",
+    "name": "Breakwater Sabatons",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "breakwater_torque",
+    "name": "Breakwater Torque",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "breakwater_mantle",
+    "name": "Breakwater Mantle",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Melee · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "gullwing_bow",
+    "name": "Gullwing Bow",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "gullwing_quiver",
+    "name": "Gullwing Quiver",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "gullwing_hood",
+    "name": "Gullwing Hood",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "gullwing_jerkin",
+    "name": "Gullwing Jerkin",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "gullwing_leggings",
+    "name": "Gullwing Leggings",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "gullwing_boots",
+    "name": "Gullwing Boots",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "gullwing_charm",
+    "name": "Gullwing Charm",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "gullwing_cloak",
+    "name": "Gullwing Cloak",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Ranged · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "pearlsong_staff",
+    "name": "Pearlsong Staff",
+    "rarity": "Rare",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "pearlsong_focus",
+    "name": "Pearlsong Focus",
+    "rarity": "Uncommon",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "pearlsong_circlet",
+    "name": "Pearlsong Circlet",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "pearlsong_robe",
+    "name": "Pearlsong Robe",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "pearlsong_wraps",
+    "name": "Pearlsong Wraps",
+    "rarity": "Uncommon",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "pearlsong_slippers",
+    "name": "Pearlsong Slippers",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "pearlsong_pendant",
+    "name": "Pearlsong Pendant",
+    "rarity": "Common",
+    "role": "Equipment / neck",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "pearlsong_veil",
+    "name": "Pearlsong Veil",
+    "rarity": "Common",
+    "role": "Equipment / cape",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Magic · +1 point per matching local or universal encounter"
+  },
+  {
+    "id": "resin_forester_cap",
+    "name": "Resin Forester Cap",
+    "rarity": "Common",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +1 points per action"
+  },
+  {
+    "id": "resin_forester_coat",
+    "name": "Resin Forester Coat",
+    "rarity": "Common",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +1 points per action"
+  },
+  {
+    "id": "resin_forester_boots",
+    "name": "Resin Forester Boots",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +1 points per action"
+  },
+  {
+    "id": "ironbark_forester_cap",
+    "name": "Ironbark Forester Cap",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +2 points per action"
+  },
+  {
+    "id": "ironbark_forester_coat",
+    "name": "Ironbark Forester Coat",
+    "rarity": "Uncommon",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +2 points per action"
+  },
+  {
+    "id": "ironbark_forester_boots",
+    "name": "Ironbark Forester Boots",
+    "rarity": "Uncommon",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +2 points per action"
+  },
+  {
+    "id": "tempered_felling_axe",
+    "name": "Tempered Felling Axe",
+    "rarity": "Uncommon",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier · Woodcutting · Tool power 3"
+  },
+  {
+    "id": "canopy_forester_cap",
+    "name": "Canopy Forester Cap",
+    "rarity": "Rare",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +3 points per action"
+  },
+  {
+    "id": "canopy_forester_coat",
+    "name": "Canopy Forester Coat",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +3 points per action"
+  },
+  {
+    "id": "canopy_forester_boots",
+    "name": "Canopy Forester Boots",
+    "rarity": "Rare",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Woodcutting · +3 points per action"
+  },
+  {
+    "id": "masterwork_felling_axe",
+    "name": "Masterwork Felling Axe",
+    "rarity": "Rare",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier · Woodcutting · Tool power 4"
+  },
+  {
+    "id": "flint_prospector_cap",
+    "name": "Flint Prospector Cap",
+    "rarity": "Common",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +1 points per action"
+  },
+  {
+    "id": "flint_prospector_coat",
+    "name": "Flint Prospector Coat",
+    "rarity": "Common",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +1 points per action"
+  },
+  {
+    "id": "flint_prospector_boots",
+    "name": "Flint Prospector Boots",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +1 points per action"
+  },
+  {
+    "id": "deepvein_prospector_cap",
+    "name": "Deepvein Prospector Cap",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +2 points per action"
+  },
+  {
+    "id": "deepvein_prospector_coat",
+    "name": "Deepvein Prospector Coat",
+    "rarity": "Uncommon",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +2 points per action"
+  },
+  {
+    "id": "deepvein_prospector_boots",
+    "name": "Deepvein Prospector Boots",
+    "rarity": "Uncommon",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +2 points per action"
+  },
+  {
+    "id": "tempered_rock_pick",
+    "name": "Tempered Rock Pick",
+    "rarity": "Uncommon",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Oldwatch Depths · Mining · Tool power 3"
+  },
+  {
+    "id": "starshard_prospector_cap",
+    "name": "Starshard Prospector Cap",
+    "rarity": "Rare",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +3 points per action"
+  },
+  {
+    "id": "starshard_prospector_coat",
+    "name": "Starshard Prospector Coat",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +3 points per action"
+  },
+  {
+    "id": "starshard_prospector_boots",
+    "name": "Starshard Prospector Boots",
+    "rarity": "Rare",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Oldwatch Depths · Mining · +3 points per action"
+  },
+  {
+    "id": "masterwork_rock_pick",
+    "name": "Masterwork Rock Pick",
+    "rarity": "Rare",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Oldwatch Depths · Mining · Tool power 4"
+  },
+  {
+    "id": "reed_angler_cap",
+    "name": "Reed Angler Cap",
+    "rarity": "Common",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +1 points per action"
+  },
+  {
+    "id": "reed_angler_coat",
+    "name": "Reed Angler Coat",
+    "rarity": "Common",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +1 points per action"
+  },
+  {
+    "id": "reed_angler_boots",
+    "name": "Reed Angler Boots",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +1 points per action"
+  },
+  {
+    "id": "silverfin_angler_cap",
+    "name": "Silverfin Angler Cap",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +2 points per action"
+  },
+  {
+    "id": "silverfin_angler_coat",
+    "name": "Silverfin Angler Coat",
+    "rarity": "Uncommon",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +2 points per action"
+  },
+  {
+    "id": "silverfin_angler_boots",
+    "name": "Silverfin Angler Boots",
+    "rarity": "Uncommon",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +2 points per action"
+  },
+  {
+    "id": "tempered_casting_rod",
+    "name": "Tempered Casting Rod",
+    "rarity": "Uncommon",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast · Fishing · Tool power 3"
+  },
+  {
+    "id": "tideglass_angler_cap",
+    "name": "Tideglass Angler Cap",
+    "rarity": "Rare",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +3 points per action"
+  },
+  {
+    "id": "tideglass_angler_coat",
+    "name": "Tideglass Angler Coat",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +3 points per action"
+  },
+  {
+    "id": "tideglass_angler_boots",
+    "name": "Tideglass Angler Boots",
+    "rarity": "Rare",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Fishing · +3 points per action"
+  },
+  {
+    "id": "masterwork_casting_rod",
+    "name": "Masterwork Casting Rod",
+    "rarity": "Rare",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast · Fishing · Tool power 4"
+  },
+  {
+    "id": "canvas_navigator_cap",
+    "name": "Canvas Navigator Cap",
+    "rarity": "Common",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +1 points per action"
+  },
+  {
+    "id": "canvas_navigator_coat",
+    "name": "Canvas Navigator Coat",
+    "rarity": "Common",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +1 points per action"
+  },
+  {
+    "id": "canvas_navigator_boots",
+    "name": "Canvas Navigator Boots",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +1 points per action"
+  },
+  {
+    "id": "field_compass",
+    "name": "Field Compass",
+    "rarity": "Common",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast · Sailing · Tool power 2"
+  },
+  {
+    "id": "driftwood_navigator_cap",
+    "name": "Driftwood Navigator Cap",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +2 points per action"
+  },
+  {
+    "id": "driftwood_navigator_coat",
+    "name": "Driftwood Navigator Coat",
+    "rarity": "Uncommon",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +2 points per action"
+  },
+  {
+    "id": "driftwood_navigator_boots",
+    "name": "Driftwood Navigator Boots",
+    "rarity": "Uncommon",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +2 points per action"
+  },
+  {
+    "id": "tempered_compass",
+    "name": "Tempered Compass",
+    "rarity": "Uncommon",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast · Sailing · Tool power 3"
+  },
+  {
+    "id": "stormwake_navigator_cap",
+    "name": "Stormwake Navigator Cap",
+    "rarity": "Rare",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +3 points per action"
+  },
+  {
+    "id": "stormwake_navigator_coat",
+    "name": "Stormwake Navigator Coat",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +3 points per action"
+  },
+  {
+    "id": "stormwake_navigator_boots",
+    "name": "Stormwake Navigator Boots",
+    "rarity": "Rare",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Glasswater Coast · Sailing · +3 points per action"
+  },
+  {
+    "id": "masterwork_compass",
+    "name": "Masterwork Compass",
+    "rarity": "Rare",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast · Sailing · Tool power 4"
+  },
+  {
+    "id": "briar_tracker_cap",
+    "name": "Briar Tracker Cap",
+    "rarity": "Common",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +1 points per action"
+  },
+  {
+    "id": "briar_tracker_coat",
+    "name": "Briar Tracker Coat",
+    "rarity": "Common",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +1 points per action"
+  },
+  {
+    "id": "briar_tracker_boots",
+    "name": "Briar Tracker Boots",
+    "rarity": "Common",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +1 points per action"
+  },
+  {
+    "id": "field_trail_lens",
+    "name": "Field Trail Lens",
+    "rarity": "Common",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier · Huntsmanship · Tool power 2"
+  },
+  {
+    "id": "fang_tracker_cap",
+    "name": "Fang Tracker Cap",
+    "rarity": "Uncommon",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +2 points per action"
+  },
+  {
+    "id": "fang_tracker_coat",
+    "name": "Fang Tracker Coat",
+    "rarity": "Uncommon",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +2 points per action"
+  },
+  {
+    "id": "fang_tracker_boots",
+    "name": "Fang Tracker Boots",
+    "rarity": "Uncommon",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +2 points per action"
+  },
+  {
+    "id": "tempered_trail_lens",
+    "name": "Tempered Trail Lens",
+    "rarity": "Uncommon",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier · Huntsmanship · Tool power 3"
+  },
+  {
+    "id": "moontrail_tracker_cap",
+    "name": "Moontrail Tracker Cap",
+    "rarity": "Rare",
+    "role": "Equipment / head",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +3 points per action"
+  },
+  {
+    "id": "moontrail_tracker_coat",
+    "name": "Moontrail Tracker Coat",
+    "rarity": "Rare",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +3 points per action"
+  },
+  {
+    "id": "moontrail_tracker_boots",
+    "name": "Moontrail Tracker Boots",
+    "rarity": "Rare",
+    "role": "Equipment / feet",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Regional",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Regional · Greenwake Frontier · Huntsmanship · +3 points per action"
+  },
+  {
+    "id": "masterwork_trail_lens",
+    "name": "Masterwork Trail Lens",
+    "rarity": "Rare",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier · Huntsmanship · Tool power 4"
+  },
+  {
+    "id": "coppice_stand",
+    "name": "Coppice Stand",
+    "rarity": "Common",
+    "role": "Woodcutting",
+    "level": 15,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "cedar_stand",
+    "name": "Cedar Stand",
+    "rarity": "Uncommon",
+    "role": "Woodcutting",
+    "level": 30,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "ancient_yew",
+    "name": "Ancient Yew",
+    "rarity": "Rare",
+    "role": "Woodcutting",
+    "level": 50,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "clay_bank",
+    "name": "Clay Bank",
+    "rarity": "Common",
+    "role": "Mining",
+    "level": 15,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Oldwatch Depths"
+  },
+  {
+    "id": "copper_lode",
+    "name": "Copper Lode",
+    "rarity": "Uncommon",
+    "role": "Mining",
+    "level": 30,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Oldwatch Depths"
+  },
+  {
+    "id": "crystal_vein",
+    "name": "Crystal Vein",
+    "rarity": "Rare",
+    "role": "Mining",
+    "level": 50,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Oldwatch Depths"
+  },
+  {
+    "id": "river_perch",
+    "name": "River Perch",
+    "rarity": "Common",
+    "role": "Fishing",
+    "level": 15,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
+  },
+  {
+    "id": "blue_trout",
+    "name": "Blue Trout",
+    "rarity": "Uncommon",
+    "role": "Fishing",
+    "level": 30,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
+  },
+  {
+    "id": "moon_carp",
+    "name": "Moon Carp",
+    "rarity": "Rare",
+    "role": "Fishing",
+    "level": 50,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
+  },
+  {
+    "id": "dockside_freight",
+    "name": "Dockside Freight",
+    "rarity": "Common",
+    "role": "Sailing",
+    "level": 15,
+    "requires": [
+      "deckhands_kit"
+    ],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
+  },
+  {
+    "id": "wreck_salvage",
+    "name": "Wreck Salvage",
+    "rarity": "Uncommon",
+    "role": "Sailing",
+    "level": 30,
+    "requires": [
+      "salvage_winch"
+    ],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
+  },
+  {
+    "id": "offshore_survey",
+    "name": "Offshore Survey",
+    "rarity": "Rare",
+    "role": "Sailing",
+    "level": 50,
+    "requires": [
+      "charting_table"
+    ],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
+  },
+  {
+    "id": "follow_the_tracks",
+    "name": "Follow the Tracks",
+    "rarity": "Common",
+    "role": "Huntsmanship",
+    "level": 15,
+    "requires": [
+      "meadow_hare"
+    ],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "den_patrol",
+    "name": "Den Patrol",
+    "rarity": "Uncommon",
+    "role": "Huntsmanship",
+    "level": 30,
+    "requires": [
+      "grey_jackal"
+    ],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "night_pursuit",
+    "name": "Night Pursuit",
+    "rarity": "Rare",
+    "role": "Huntsmanship",
+    "level": 50,
+    "requires": [
+      "dusk_stag"
+    ],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "meadow_hare",
+    "name": "Meadow Hare",
+    "rarity": "Common",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "grey_jackal",
+    "name": "Grey Jackal",
+    "rarity": "Uncommon",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "dusk_stag",
+    "name": "Dusk Stag",
+    "rarity": "Rare",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Greenwake Frontier",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Greenwake Frontier"
+  },
+  {
+    "id": "cave_mite",
+    "name": "Cave Mite",
+    "rarity": "Common",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Oldwatch Depths"
+  },
+  {
+    "id": "quartz_drake",
+    "name": "Quartz Drake",
+    "rarity": "Uncommon",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Oldwatch Depths"
+  },
+  {
+    "id": "ridge_bear",
+    "name": "Ridge Bear",
+    "rarity": "Rare",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Oldwatch Depths",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Oldwatch Depths"
+  },
+  {
+    "id": "mudskipper",
+    "name": "Mudskipper",
+    "rarity": "Common",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
+  },
+  {
+    "id": "saltwing",
+    "name": "Saltwing",
+    "rarity": "Uncommon",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
+  },
+  {
+    "id": "reef_serpent",
+    "name": "Reef Serpent",
+    "rarity": "Rare",
+    "role": "Combat",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "origin": "Glasswater Coast",
+    "pool": "Global after visit",
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ],
+    "effect": "Global · introduced in Glasswater Coast"
   }
 ]

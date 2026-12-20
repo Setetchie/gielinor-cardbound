@@ -18,9 +18,9 @@ test('Greenwake launch, catalog and region coverage stay local and error free',a
   }
   expect(ids.sort()).toEqual(await page.evaluate(()=>A.map(a=>a.id).sort()));
   await page.getByRole('button',{name:/Field guide/}).click();
-  await expect(page.locator('.gw-book .gw-art')).toHaveCount(50);
+  await expect(page.locator('.gw-book .gw-art')).toHaveCount(203);
   await page.getByRole('button',{name:'Missing',exact:true}).click();
-  await expect(page.locator('.gw-book .gw-art')).toHaveCount(38);
+  await expect(page.locator('.gw-book .gw-art')).toHaveCount(191);
   await page.getByRole('button',{name:/Ironbark Tree/}).click();
   await expect(page.locator('.gw-detail')).toContainText('Wayfarer');
   await page.getByRole('button',{name:/Visit Greenwake/}).click();
@@ -159,7 +159,7 @@ test('Active trials cap pledges at two and keep only Perfect favor on departure'
   await page.evaluate(()=>nav('Ascendants'));
   await expect(domains.first()).toContainText('0/100');
   await expect(domains.nth(1)).toContainText('15/100');
-  expect(await page.evaluate(()=>C.length)).toBe(50);
+  expect(await page.evaluate(()=>C.length)).toBe(203);
 });
 
 test('Bramblefox tracking reaches the existing test pet journal, and routes have no legacy titles',async({page})=>{
@@ -238,4 +238,91 @@ test('Waystone public entry opens the original world and touch guide',async({bro
     await expect(guide).toBeHidden();
     await expect(page.locator('.gw-hero h1')).toHaveText('Greenwake');
   }finally{await page.close()}
+});
+
+test('Regional packs expand without leaking locked cards and cover every activity',async({page})=>{
+ await launch(page);
+ const result=await page.evaluate(()=>{
+   const before=regional.pool(0);
+   const locked=regional.pool(1).length===0&&!before.some(c=>c.route!==0);
+   gw.visit(1);
+   const mine=regional.pool(0).some(c=>c.specialty==='Mining')&&!regional.pool(0).some(c=>c.route===2);
+   gw.visit(2);
+   const pools=regional.names.map((_,i)=>regional.pool(i));
+   const ids=new Set(pools.flat().map(c=>c.id));
+   return {locked,mine,unique:ids.size,actions:A.length,
+     bad:A.filter(a=>![a.id,...(a.reqCards||[])].every(id=>ids.has(id))).map(a=>a.id),
+     leaks:pools.some((p,i)=>p.some(c=>!c.global&&c.route!==i)),
+     empty:pools.some(p=>Object.values(packs).some(pack=>pack.o.some((weight,i)=>weight&&!p.some(c=>c.rarity===R[i])))),
+     slots:pools.map((p,i)=>['Melee','Ranged','Magic'].map(style=>new Set(p.filter(c=>!c.global&&c.combatStyle===style).map(c=>c.slot)).size))};
+ });
+ expect(result).toEqual({locked:true,mine:true,unique:203,actions:55,bad:[],leaks:false,empty:false,slots:Array(3).fill([8,8,8])});
+ await page.reload();
+ expect(await page.evaluate(()=>regional.visited(1)&&regional.visited(2))).toBe(true);
+ await page.evaluate(()=>nav('Packs'));
+ await page.getByRole('button',{name:'Oldwatch Depths',exact:true}).click();
+ await expect(page.locator('.gw-task').first()).toContainText('Slatewarden Sword');
+ await expect(page.locator('.gw-task').first()).not.toContainText('Briarguard Sword');
+});
+test('Shred protects both variants, supports cancellation and persists yields',async({page})=>{
+ await launch(page);
+ await page.evaluate(()=>{s.owned.field_blade=5;s.foils={field_blade:2};save();nav('Collection')});
+ await page.getByRole('button',{name:'Shred duplicates',exact:true}).first().click();
+ const d=page.getByRole('dialog');
+ await d.getByText('Shred 1',{exact:true}).click();
+ await d.getByText('Cancel',{exact:true}).click();
+ expect(await page.evaluate(()=>s.owned.field_blade)).toBe(5);
+ for(const variant of ['Standard','Foil']){
+   await d.getByText(variant,{exact:true}).click();
+   await d.getByText(/Review all filtered/).click();
+   await d.getByText('Confirm shred').click();
+ }
+ await page.reload();
+ expect(await page.evaluate(()=>[s.owned.field_blade,s.foils.field_blade,s.fragments.universal,s.foilFragments,s.equipped.weapon])).toEqual([2,1,2,1,'field_blade']);
+});
+test('Regional and universal bonuses apply only to matching work',async({page})=>{
+ await launch(page);
+ const totals=await page.evaluate(()=>{
+   const a=A.find(x=>x.id==='greenwake_sapling'),m=A.find(x=>x.id==='softstone_outcrop');
+   const before=[rewardFor(a),rewardFor(m)];
+   s.owned.canopy_forester_cap=1;equip('canopy_forester_cap');
+   const gain=[rewardFor(a)-before[0],rewardFor(m)-before[1]];
+   s.owned.briarguard_sword=1;equip('briarguard_sword');
+   return [...gain,...['bramble_rat','shardcrawler','cave_mite'].map(id=>regional.bonus(A.find(a=>a.id===id)))];
+ });
+ expect(totals).toEqual([3,0,1,0,1]);
+});
+
+test('Regional purchases, binding requirements and idle rewards use the live rules',async({page})=>{
+ await launch(page);
+ const check=await page.evaluate(()=>{
+   const failures=[];
+   s.points=200000;
+   for(const i of [0,1,2]){
+     regional.visit(i);regional.choose(i);
+     const ids=new Set(regional.pool(i).map(c=>c.id));
+     for(const [name,p] of Object.entries(packs)){
+       const points=s.points,before={...s.owned};
+       openPack(name);
+       const added=C.filter(c=>s.owned[c.id]>before[c.id]);
+       if(points-s.points!==p.cost||added.some(c=>!ids.has(c.id))||
+         added.reduce((n,c)=>n+s.owned[c.id]-before[c.id],0)!==p.n)failures.push([i,name]);
+       document.querySelector('.pack-modal')?.remove();
+     }
+   }
+   const contract=B.night_pursuit;
+   s.owned[contract.id]=1;s.owned.dusk_stag=0;s.skills.Slayer=50;
+   gw.begin(contract.id);
+   if(s.idle.activityId===contract.id)failures.push('missing dependency');
+   s.owned.dusk_stag=1;gw.begin(contract.id);
+   if(s.idle.activityId!==contract.id)failures.push('unlocked contract');
+   s.owned.canopy_forester_cap=1;equip('canopy_forester_cap');
+   gw.begin('greenwake_sapling');
+   const a=B.greenwake_sapling,prev=s.points,x=s.xp.Gathering||0;
+   s.idle.lastTick=Date.now()-cycleSeconds(a)*1000-10;
+   cbIdleEngine.settle(false);
+   if(s.points-prev!==rewardFor(a)||s.xp.Gathering-x!==cbCombat.encounterXP(a))failures.push('payout');
+   return failures;
+ });
+ expect(check).toEqual([]);
 });

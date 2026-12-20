@@ -7,9 +7,11 @@ function img(c){return typeof cardImage==='function'?cardImage(c,'cb-pack-icon')
 function newBadge(c){if(c.newFoil)return '<span class="new-card-overlay foil-new">✨ NEW FOIL ✨</span>';if(c.newCard)return '<span class="new-card-overlay">NEW CARD</span>';return ''}
 openPack=function(n){
   settleIdle(false);const p=packs[n];if(s.points<p.cost)return toast('Not enough points');
+  const eligible=window.regional?regional.pool(regional.current):C;
+  if(p.o.some((weight,index)=>weight>0&&!eligible.some(c=>c.rarity===R[index])))return toast('No eligible cards');
   s.points-=p.cost;s.packs++;const q=[];
   for(let i=0;i<p.n;i++){
-    const r=roll(p.o),pool=C.filter(c=>c.rarity===r),c=pool[Math.floor(Math.random()*pool.length)];
+    const r=roll(p.o),pool=eligible.filter(c=>c.rarity===r),c=pool[Math.floor(Math.random()*pool.length)];
     const foil=Math.random()<FOIL_CHANCE;
     const hadNormal=own(c.id)>0,hadFoil=(typeof foilCount==='function'?foilCount(c.id):((s.foils&&s.foils[c.id])||0))>0;
     const newCard=!hadNormal,newFoil=foil&&!hadFoil;
