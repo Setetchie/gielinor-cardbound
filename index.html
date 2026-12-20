@@ -26,9 +26,29 @@
   <link rel="stylesheet" href="gathering-progression-v43.css" />
   <link rel="stylesheet" href="v44-ux-test-pass.css" />
   <link rel="stylesheet" href="v45-owner-feedback.css" />
+<link rel="stylesheet" href="frontier.css">
 </head>
 <body>
   <div id="app"></div>
+  <dialog id="gw-ledger" aria-labelledby="gw-book-title">
+    <form method="dialog"><h2 id="gw-book-title">Waystone field notes</h2><button aria-label="Close guide">Close</button></form>
+    <p>Greenwake · Playtest 2026.12.19</p>
+    <p>Start in the forest. You can come back here from Home at any time. Your save stays in this browser. Keep one game tab open.</p>
+    <details open><summary>01　Gather your first points</summary>
+      <p>Tap Greenwake Frontier, choose Greenwake Sapling and start gathering. Return Home and watch the points rise. Tap the active job to return. Starting another activity replaces it.</p>
+      <p>Try fishing or mining next. Compare shared Gathering XP with mastery for each skill. Tap a locked binding to see what it needs.</p></details>
+    <details><summary>02　Open a pack and equip gear</summary>
+      <p>Open Packs and inspect the Wayfarer pool. Spend 400 points for three bindings. Tap through the reveals or skip the animation. The cards are yours when you buy the pack.</p>
+      <p>From Home, open the Field guide. Filter Gear, equip a weapon and save a loadout. Try combat, then return to gathering and check your equipment.</p></details>
+    <details><summary>03　Explore the world</summary>
+      <p>Drag the World map and use the region buttons to recenter. Zoom in to check landmarks. Choose a misty trail to preview a two-hour expedition. Start only if you want to commit the time. Check the midpoint and log the discovery at the end.</p></details>
+    <details><summary>04　Hunt and take an oath</summary>
+      <p>Follow the Bramblefox trail on Home. Track, stalk and hunt, then check the Pet Journal. A hunt can fail. In Ascendants, compare pledges and play a three-round trial.</p>
+      <p>Try the Forge and Community screens with test data. Store purchases and player transfers are simulated or unavailable.</p></details>
+    <details><summary>05　Test taps and artwork</summary>
+      <p>Try one-handed play. Scroll lists, tap card edges, dismiss overlays and switch screens. Check for missed taps, accidental purchases, clipped labels and artwork that is hard to tell apart.</p>
+      <p>For feedback, note your device, browser, screen, action, expected result and what happened. Include a screenshot if helpful.</p></details>
+  </dialog>
   <div id="cardbound-build-stamp" style="position:fixed;right:6px;bottom:10px;z-index:99999;background:#241b12;color:#d9c9a4;border:1px solid #6d593f;border-radius:6px;padding:3px 6px;font:11px sans-serif;opacity:.9;pointer-events:none">Cardbound v45 • 2026-08-19 • owner feedback retest</div>
   <script>window.CARDBOUND_VERSION='v45';window.CARDBOUND_BUILD='2026-08-19.v45-owner-retest';window.CARDBOUND_BUILD_NOTE='Owner feedback retest: navigation, activities, world, Codex, Bank, Pets, Community and Forge';</script>
   <script src="original-bootstrap.js"></script>
@@ -63,6 +83,7 @@
   <script src="sailing-v43-preserve.js"></script>
   <script src="v44-ux-test-pass.js"></script>
   <script src="v45-owner-feedback.js"></script>
+<script src="frontier.js"></script><script src="allegiances.js"></script>
   <script>
     render();
     if('serviceWorker' in navigator){

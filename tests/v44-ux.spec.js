@@ -28,10 +28,10 @@ test('Bank keeps navigation visible and uses specified equipment presentation', 
 test('Skilling uses mastery rows as subset navigation and concise activity info', async ({ page }) => {
   await navButton(page,/Activities/).click();
   await page.getByRole('button', {name:/Skilling/}).click();
+  await page.getByRole('button',{name:/Gathering/}).click();
   await expect(page.getByText('Woodcutting',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:/Woodcutting/}).click();
-  await page.getByRole('button',{name:/Woodcutting/}).last().click();
-  await expect(page.getByRole('button', {name:/Back to Woodcutting/})).toBeVisible();
+  await expect(page.getByRole('button', {name:/Back to Gathering/})).toBeVisible();
   await expect(page.getByText(/XP \/ action/).first()).toBeVisible();
   await expect(page.getByText(/points \/ action/).first()).toBeVisible();
   await expect(page.getByText(/idle efficiency/).first()).toBeVisible();

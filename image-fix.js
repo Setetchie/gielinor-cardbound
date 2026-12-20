@@ -15,7 +15,7 @@ function imageUrl(c){const iid=itemId(c);if(iid)return ITEM+iid+'.png';let f=ima
 function fallback(c){return c.type==='Boss'?'☠️':c.type==='Monster'?'⚔️':c.type==='Skilling'?'◆':'?'}
 window.cardImage=function(c,cls='cb-icon'){return `<span class="cb-img-wrap"><img class="${cls}" src="${imageUrl(c)}" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="cb2-fallback" style="display:none">${fallback(c)}</span></span>`};
 if(typeof cb2Img!=='undefined')cb2Img=cardImage;
-if(typeof cbImg!=='undefined')cbImg=cardImage;
+if(typeof window.cbImg==='function')window.cbImg=cardImage;
 // Force Collection to use the exact same real sprite renderer.
 if(typeof cbCollection==='function')cbCollection=function(){return `<div class="panel"><h2>Collection</h2><div class="muted">${C.filter(c=>own(c.id)).length}/${C.length} cards discovered • ${A.filter(a=>own(a.id)).length}/${A.length} activities unlocked</div></div><div class="cb-collection">${C.map(c=>`<div class="cb-collection-card ${c.rarity} ${own(c.id)?'':'locked'}">${own(c.id)?cardImage(c,'cb-collection-icon'):'<span class="cb-unknown">?</span>'}<b>${own(c.id)?c.name:'Unknown'}</b><span class="muted">${c.rarity} • ${c.type}${c.combatStyle?` • ${c.combatStyle}`:''}<br>x${own(c.id)}</span></div>`).join('')}</div>`};
 // Some newer renderers expose collectionPage instead; cover that too.

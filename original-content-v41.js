@@ -88,11 +88,17 @@ if(!s.originalModeInitialized){
   s.xp={...s.xp,Combat:0,Melee:0,Ranged:0,Magic:0,Woodcutting:0,Mining:0,Fishing:0,Slayer:0,Sailing:0};
   s.idle={activityId:null,lastTick:null,totalPoints:0};
   s.fragments=Object.fromEntries(R.map(r=>[r,0]));
-  s.foilFragments=Object.fromEntries(R.map(r=>[r,0]));
+  s.foilFragments=0;
   s.tab='Home';s.originalModeInitialized=true;
 }else{
   for(const id of Object.keys(s.owned||{}))if(!originalIds.has(id))delete s.owned[id];
   for(const slot of SLOT_ORDER)if(s.equipped?.[slot]&&!originalIds.has(s.equipped[slot]))s.equipped[slot]=null;
+}
+// v41 seeded a per-rarity object even though the Forge spends a single balance.
+// Preserve the previous shape for inspection and normalize it exactly once.
+if(s.foilFragments && typeof s.foilFragments==='object'){
+  s.greenwakeLegacyFoilFragments??={...s.foilFragments};
+  s.foilFragments=Object.values(s.foilFragments).reduce((sum,n)=>sum+(Number.isSafeInteger(Number(n))&&Number(n)>=0?Number(n):0),0);
 }
 for(const c of C)if(s.owned[c.id]==null)s.owned[c.id]=0;
 

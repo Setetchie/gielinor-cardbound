@@ -55,6 +55,7 @@ test('original terminology is player-facing', async ({ page }) => {
   await page.locator('.v44-nav').getByRole('button',{name:/Activities/i}).click();
   await page.getByRole('button',{name:/Skilling/i}).click();
   await expect(page.getByRole('button',{name:/Huntsmanship/i})).toBeVisible();
+  await page.getByRole('button',{name:/Gathering/i}).click();
   body=await page.locator('body').innerText();
   expect(body).toContain('Woodcutting');
   expect(body).toContain('Mining');

@@ -1,0 +1,722 @@
+[
+  {
+    "id": "field_blade",
+    "name": "Field Blade",
+    "rarity": "Common",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "ironbound_buckler",
+    "name": "Ironbound Buckler",
+    "rarity": "Common",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "wayfarer_mail",
+    "name": "Wayfarer Mail",
+    "rarity": "Common",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "wayfarer_greaves",
+    "name": "Wayfarer Greaves",
+    "rarity": "Common",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "ashwood_bow",
+    "name": "Ashwood Bow",
+    "rarity": "Common",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "field_quiver",
+    "name": "Field Quiver",
+    "rarity": "Common",
+    "role": "Equipment / ammo",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "trailhide_jerkin",
+    "name": "Trailhide Jerkin",
+    "rarity": "Common",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "trailhide_leggings",
+    "name": "Trailhide Leggings",
+    "rarity": "Common",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "binder_rod",
+    "name": "Binder Rod",
+    "rarity": "Common",
+    "role": "Equipment / weapon",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "emberglass_focus",
+    "name": "Emberglass Focus",
+    "rarity": "Common",
+    "role": "Equipment / shield",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "sigilweave_robe",
+    "name": "Sigilweave Robe",
+    "rarity": "Common",
+    "role": "Equipment / body",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "sigilweave_wraps",
+    "name": "Sigilweave Wraps",
+    "rarity": "Common",
+    "role": "Equipment / legs",
+    "level": null,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "woodcutter_hatchet",
+    "name": "Woodcutter's Hatchet",
+    "rarity": "Common",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "delvers_pick",
+    "name": "Delver's Pick",
+    "rarity": "Common",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "reedline_rod",
+    "name": "Reedline Rod",
+    "rarity": "Common",
+    "role": "Equipment / tool",
+    "level": null,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "deckhands_kit",
+    "name": "Deckhand's Kit",
+    "rarity": "Common",
+    "role": "Sailing Facility",
+    "level": 1,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "salvage_winch",
+    "name": "Salvage Winch",
+    "rarity": "Uncommon",
+    "role": "Sailing Facility",
+    "level": 15,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "trawl_rig",
+    "name": "Trawl Rig",
+    "rarity": "Rare",
+    "role": "Sailing Facility",
+    "level": 25,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "charting_table",
+    "name": "Charting Table",
+    "rarity": "Rare",
+    "role": "Sailing Facility",
+    "level": 35,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "bramble_rat",
+    "name": "Bramble Rat",
+    "rarity": "Common",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "thornback_boar",
+    "name": "Thornback Boar",
+    "rarity": "Common",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "briarling",
+    "name": "Briarling",
+    "rarity": "Uncommon",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "mossfang_wolf",
+    "name": "Mossfang Wolf",
+    "rarity": "Uncommon",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "shardcrawler",
+    "name": "Shardcrawler",
+    "rarity": "Common",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "gloom_bat",
+    "name": "Gloom Bat",
+    "rarity": "Common",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "stonehide_mauler",
+    "name": "Stonehide Mauler",
+    "rarity": "Rare",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "reedjaw",
+    "name": "Reedjaw",
+    "rarity": "Common",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "tideclaw",
+    "name": "Tideclaw",
+    "rarity": "Uncommon",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "warden_of_oldwatch",
+    "name": "Warden of Oldwatch",
+    "rarity": "Rare",
+    "role": "Combat",
+    "level": 1,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "greenwake_sapling",
+    "name": "Greenwake Sapling",
+    "rarity": "Common",
+    "role": "Woodcutting",
+    "level": 1,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "ironbark_tree",
+    "name": "Ironbark Tree",
+    "rarity": "Common",
+    "role": "Woodcutting",
+    "level": 15,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "whisperwillow",
+    "name": "Whisperwillow",
+    "rarity": "Uncommon",
+    "role": "Woodcutting",
+    "level": 30,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "gloamwood_tree",
+    "name": "Gloamwood Tree",
+    "rarity": "Rare",
+    "role": "Woodcutting",
+    "level": 50,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "softstone_outcrop",
+    "name": "Softstone Outcrop",
+    "rarity": "Common",
+    "role": "Mining",
+    "level": 1,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "ironvein",
+    "name": "Ironvein Deposit",
+    "rarity": "Common",
+    "role": "Mining",
+    "level": 15,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "gloam_ore",
+    "name": "Gloam Ore Seam",
+    "rarity": "Uncommon",
+    "role": "Mining",
+    "level": 30,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "starshard_node",
+    "name": "Starshard Node",
+    "rarity": "Rare",
+    "role": "Mining",
+    "level": 55,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "silverfin_shoal",
+    "name": "Silverfin Shoal",
+    "rarity": "Common",
+    "role": "Fishing",
+    "level": 1,
+    "requires": [],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "reedscale_pool",
+    "name": "Reedscale Pool",
+    "rarity": "Common",
+    "role": "Fishing",
+    "level": 15,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "glasswater_eel",
+    "name": "Glasswater Eel Run",
+    "rarity": "Uncommon",
+    "role": "Fishing",
+    "level": 30,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "tideglass_school",
+    "name": "Tideglass School",
+    "rarity": "Rare",
+    "role": "Fishing",
+    "level": 50,
+    "requires": [],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "hunt_frontier_vermin",
+    "name": "Frontier Vermin",
+    "rarity": "Common",
+    "role": "Huntsmanship",
+    "level": 1,
+    "requires": [
+      "bramble_rat"
+    ],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "hunt_fang_and_thorn",
+    "name": "Fang and Thorn",
+    "rarity": "Uncommon",
+    "role": "Huntsmanship",
+    "level": 5,
+    "requires": [
+      "thornback_boar",
+      "mossfang_wolf"
+    ],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "hunt_deep_delve",
+    "name": "Deep Delve",
+    "rarity": "Rare",
+    "role": "Huntsmanship",
+    "level": 12,
+    "requires": [
+      "gloom_bat",
+      "stonehide_mauler"
+    ],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "hunt_oldwatch_disturbance",
+    "name": "Oldwatch Disturbance",
+    "rarity": "Rare",
+    "role": "Huntsmanship",
+    "level": 20,
+    "requires": [
+      "warden_of_oldwatch"
+    ],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "greenwake_harbor_deliveries",
+    "name": "Harbor Deliveries",
+    "rarity": "Common",
+    "role": "Sailing",
+    "level": 1,
+    "requires": [
+      "deckhands_kit"
+    ],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "greenwake_coastal_soundings",
+    "name": "Coastal Soundings",
+    "rarity": "Common",
+    "role": "Sailing",
+    "level": 5,
+    "requires": [
+      "deckhands_kit"
+    ],
+    "starter": true,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "greenwake_driftwood_recovery",
+    "name": "Driftwood Recovery",
+    "rarity": "Uncommon",
+    "role": "Sailing",
+    "level": 15,
+    "requires": [
+      "salvage_winch"
+    ],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "greenwake_glasswater_trawling",
+    "name": "Glasswater Trawling",
+    "rarity": "Rare",
+    "role": "Sailing",
+    "level": 25,
+    "requires": [
+      "trawl_rig"
+    ],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  },
+  {
+    "id": "greenwake_outer_reach_survey",
+    "name": "Outer-Reach Survey",
+    "rarity": "Rare",
+    "role": "Sailing",
+    "level": 35,
+    "requires": [
+      "charting_table"
+    ],
+    "starter": false,
+    "packs": [
+      "Wayfarer",
+      "Binder",
+      "Frontier"
+    ]
+  }
+]

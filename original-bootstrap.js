@@ -1,7 +1,9 @@
 // Original-IP development bootstrap. Runs before app.js.
 (function(){
   const params=new URLSearchParams(location.search);
-  const original=params.get('content')==='original'||params.get('original')==='1';
+  // Pages is the public Greenwake playtest. Keep local prototype fixtures opt-in.
+  const publicPlaytest=location.hostname==='setetchie.github.io' && location.pathname.startsWith('/gielinor-cardbound/');
+  const original=publicPlaytest || params.get('content')==='original'||params.get('original')==='1';
   window.CARDBOUND_ORIGINAL_MODE=original;
   if(!original){
     // Recover prototype save if a prior original-mode tab exited unexpectedly.
@@ -18,6 +20,8 @@
   localStorage.cardbound=localStorage.cardboundOriginal||'';
   const preserve=()=>{
     try{
+      // beforeunload and pagehide may both fire. The first call already restored the prototype.
+      if(localStorage.cardboundOriginalActive!=='1')return;
       localStorage.cardboundOriginal=localStorage.cardbound||'';
       localStorage.cardbound=localStorage.cardboundPrototypeBackup||'';
       localStorage.removeItem('cardboundOriginalActive');

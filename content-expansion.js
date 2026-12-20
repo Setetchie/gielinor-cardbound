@@ -33,6 +33,6 @@ for(const x of skillActs){if(B[x[0]])continue;const c={id:x[0],name:x[1],type:'S
 // Expand sprite filename overrides for frequently problematic monsters/resources.
 if(typeof cb2ImageNames!=='undefined')Object.assign(cb2ImageNames,{chicken:'Chicken.png',man:'Man.png',woman:'Woman.png',imp:'Imp.png',minotaur:'Minotaur.png',scorpion:'Scorpion.png',dark_wizard:'Dark_wizard.png',hobgoblin:'Hobgoblin.png',ankou:'Ankou.png',fire_giant:'Fire_giant.png',hellhound:'Hellhound.png',greater_demon:'Greater_demon.png',black_dragon:'Black_dragon.png',brutal_black_dragon:'Brutal_black_dragon.png',skeletal_wyvern:'Skeletal_Wyvern.png',obor:'Obor.png',bryophyta:'Bryophyta.png',scurrius:'Scurrius.png',giant_mole:'Giant_Mole.png',kalphite_queen:'Kalphite_Queen.png',corporeal_beast:'Corporeal_Beast.png',cerberus:'Cerberus.png',nex:'Nex.png',jad:'TzTok-Jad.png',zuk:'TzKal-Zuk.png',araxxor:'Araxxor.png',sulliuscep:'Sulliuscep.png',gem_rock:'Gem_rock.png'});
 // Ensure new cards participate in pack rarity pools and save schema without resetting ownership.
-for(const c of C){if(s.cards[c.id]==null)s.cards[c.id]=0;}
+if(s.cards)for(const c of C){if(s.cards[c.id]==null)s.cards[c.id]=0;}
 save();
 })();
