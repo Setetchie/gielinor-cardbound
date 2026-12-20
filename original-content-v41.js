@@ -92,8 +92,8 @@ if(!s.originalModeInitialized){
   s.foilFragments=0;
   s.tab='Home';s.originalModeInitialized=true;
 }else{
-  for(const id of Object.keys(s.owned||{}))if(!originalIds.has(id))delete s.owned[id];
-  for(const slot of SLOT_ORDER)if(s.equipped?.[slot]&&!originalIds.has(s.equipped[slot]))s.equipped[slot]=null;
+  // Keep unrecognized ownership and equipment for later content migrations.
+  // They remain unavailable while absent from the active registry.
 }
 // v41 seeded a per-rarity object even though the Forge spends a single balance.
 // Preserve the previous shape for inspection and normalize it exactly once.

@@ -3,6 +3,23 @@ const launch=async page=>{
   await page.goto('/Greenwake.html');
   await expect(page.locator('.gw-hero h1')).toHaveText('Greenwake');
 };
+test('Original saves retain unrecognized Bindings without exposing them in the catalog',async({page})=>{
+  await launch(page);
+  await page.evaluate(()=>{s.owned.future_binding=3;save()});
+  await page.reload();
+  expect(await page.evaluate(()=>({count:s.owned.future_binding,visible:!!B.future_binding}))).toEqual({count:3,visible:false});
+});
+test('Unknown or empty packs cannot spend points',async({page})=>{
+  await launch(page);
+  const result=await page.evaluate(()=>{
+    const before=s.points;
+    openPack('nonexistent');
+    const saved=packs.Wayfarer.o;packs.Wayfarer.o=[0,0,0,0,100];
+    try{openPack('Wayfarer')}finally{packs.Wayfarer.o=saved}
+    return [before,s.points];
+  });
+  expect(result[1]).toBe(result[0]);
+});
 test('Greenwake launch, catalog and region coverage stay local and error free',async({page})=>{
   const errors=[],external=[];
   page.on('pageerror',e=>errors.push(e.message));

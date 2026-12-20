@@ -10,7 +10,7 @@ on:
 jobs:
   browser-regression:
     name: Regression ${{ matrix.name }} (${{ matrix.executions }} executions)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -61,6 +61,18 @@ jobs:
             spec: tests/v44-ux.spec.js
             grep: '.*'
             executions: 100
+          - name: greenwake-frontier
+            spec: tests/frontier.spec.js
+            grep: '.*'
+            executions: 850
+          - name: v45-feedback
+            spec: tests/v45-owner-feedback.spec.js
+            grep: '.*'
+            executions: 1400
+          - name: staged-progression
+            spec: tests/progression.spec.js
+            grep: '.*'
+            executions: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -83,8 +95,8 @@ jobs:
           if-no-files-found: warn
 
   acceptance-gate:
-    name: 1,500-execution acceptance gate
-    runs-on: ubuntu-latest
+    name: Complete regression acceptance gate
+    runs-on: ubuntu-24.04
     if: always()
     needs: browser-regression
     steps:

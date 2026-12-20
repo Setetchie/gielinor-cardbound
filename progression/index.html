@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#241b12" />
+  <title>Cardbound</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="upgrade.css" />
+  <link rel="stylesheet" href="progression-v2.css" />
+  <link rel="stylesheet" href="ui-v11.css" />
+  <link rel="stylesheet" href="ui-v12.css" />
+  <link rel="stylesheet" href="foils.css" />
+  <link rel="stylesheet" href="foil-fragments.css" />
+  <link rel="stylesheet" href="new-card-overlay.css" />
+  <link rel="stylesheet" href="pack-results-mobile.css" />
+  <link rel="stylesheet" href="core-ui-fix.css" />
+  <link rel="stylesheet" href="bank-collection-v18.css" />
+  <link rel="stylesheet" href="sailing.css" />
+  <link rel="stylesheet" href="gods-raids-v20.css" />
+  <link rel="stylesheet" href="activity-filters-v21.css" />
+  <link rel="stylesheet" href="home-groups-v23.css" />
+  <link rel="stylesheet" href="future-testing-shell-v43.css" />
+  <link rel="stylesheet" href="pack-testing-v43.css" />
+  <link rel="stylesheet" href="gathering-progression-v43.css" />
+  <link rel="stylesheet" href="v44-ux-test-pass.css" />
+  <link rel="stylesheet" href="v45-owner-feedback.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <div id="cardbound-build-stamp" style="position:fixed;right:6px;bottom:10px;z-index:99999;background:#241b12;color:#d9c9a4;border:1px solid #6d593f;border-radius:6px;padding:3px 6px;font:11px sans-serif;opacity:.9;pointer-events:none">Cardbound v45 • 2026-08-19 • owner feedback retest</div>
+  <script>window.CARDBOUND_VERSION='v45';window.CARDBOUND_BUILD='2026-08-19.v45-owner-retest';window.CARDBOUND_BUILD_NOTE='Owner feedback retest: navigation, activities, world, Codex, Bank, Pets, Community and Forge';</script>
+  <script src="progression-storage.js"></script>
+  <script src="original-bootstrap.js"></script>
+  <script src="app.js"></script>
+  <script src="upgrade.js"></script>
+  <script src="progression-v2.js"></script>
+  <script src="content-expansion.js"></script>
+  <script src="combat-styles.js"></script>
+  <script src="combat-menu-fix.js"></script>
+  <script src="image-fix.js"></script>
+  <script src="pack-flow.js"></script>
+  <script src="ui-v11.js"></script>
+  <script src="collection-odds-slayer.js"></script>
+  <script src="foils.js"></script>
+  <script src="foil-fragments.js"></script>
+  <script src="new-card-overlay.js"></script>
+  <script src="sailing-content.js"></script>
+  <script src="gods-raids-v20.js"></script>
+  <script src="tzhaar-expansion-v22.js"></script>
+  <script src="original-content-v41.js"></script>
+  <script src="core-ui-fix.js"></script>
+  <script src="bank-collection-v18.js"></script>
+  <script src="gods-raids-ui-v20.js"></script>
+  <script src="activity-filters-v21.js"></script>
+  <script src="home-groups-v23.js"></script>
+  <script src="sailing-idle-v34.js"></script>
+  <script src="loadout-presets-v38.js"></script>
+  <script src="original-ui-v41.js"></script>
+  <script src="future-testing-shell-v43.js"></script>
+  <script src="pack-testing-v43.js"></script>
+  <script src="gathering-progression-v43.js"></script>
+  <script src="sailing-v43-preserve.js"></script>
+  <script src="v44-ux-test-pass.js"></script>
+  <script src="v45-owner-feedback.js"></script>
+  <script src="progression-test.js"></script>
+  <script>
+    render();
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+        reg.update().catch(()=>{});
+        let refreshed=false;
+        navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshed)return;refreshed=true;location.reload();});
+      }).catch(()=>{});
+    }
+  </script>
+</body>
+</html>

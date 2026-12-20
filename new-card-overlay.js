@@ -6,7 +6,7 @@ function packIcon(name){return ({Beginner:'📜',Bronze:'🟤',Rune:'🔷',Drago
 function img(c){return typeof cardImage==='function'?cardImage(c,'cb-pack-icon'):(typeof cb2Img==='function'?cb2Img(c,'cb-pack-icon'):`<div class="big-icon">${c.icon||'?'}</div>`)}
 function newBadge(c){if(c.newFoil)return '<span class="new-card-overlay foil-new">✨ NEW FOIL ✨</span>';if(c.newCard)return '<span class="new-card-overlay">NEW CARD</span>';return ''}
 openPack=function(n){
-  settleIdle(false);const p=packs[n];if(s.points<p.cost)return toast('Not enough points');
+  settleIdle(false);const p=packs[n];if(!p)return toast('Pack unavailable');if(s.points<p.cost)return toast('Not enough points');
   const eligible=window.regional?regional.pool(regional.current):C;
   if(p.o.some((weight,index)=>weight>0&&!eligible.some(c=>c.rarity===R[index])))return toast('No eligible cards');
   s.points-=p.cost;s.packs++;const q=[];
