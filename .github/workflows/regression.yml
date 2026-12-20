@@ -72,7 +72,7 @@ jobs:
           - name: staged-progression
             spec: tests/progression.spec.js
             grep: '.*'
-            executions: 300
+            executions: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

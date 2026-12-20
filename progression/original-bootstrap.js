@@ -16,6 +16,16 @@
   }
   localStorage.cardboundOriginalActive='1';
   localStorage.cardbound=localStorage.cardboundOriginal||'';
+  // Legacy layers render while loading. Keep those transient renders on Home;
+  // restore the saved destination only once the original registry is ready.
+  try{
+    const staged=JSON.parse(localStorage.cardbound||'null');
+    if(staged&&staged.originalModeInitialized){
+      window.cbStagedInitialTab=staged.tab;
+      staged.tab='Home';
+      localStorage.cardbound=JSON.stringify(staged);
+    }
+  }catch{}
   let preserved=false;
   const preserve=()=>{
     if(preserved)return;

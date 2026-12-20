@@ -27,6 +27,19 @@ test('a player can start a Woodcutting activity from the mobile layout', async (
   expect(await page.evaluate(() => s.idle.activityId)).toBe('greenwake_sapling');
 });
 
+test('saved screens reload after original content is ready without legacy image requests', async ({ page }) => {
+  const errors = [], external = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4173/')) external.push(request.url()); });
+  for (const tab of ['World', 'Collection']) {
+    await page.evaluate(value => { s.tab = value; save(); }, tab);
+    await page.reload();
+    expect(await page.evaluate(() => s.tab)).toBe(tab);
+  }
+  expect(errors).toEqual([]);
+  expect(external).toEqual([]);
+});
+
 test('boost multiplies idle points and XP exactly once and persists', async ({ page }) => {
   const sample = () => page.evaluate(() => {
     const a = A.find(x => x.id === 'greenwake_sapling');

@@ -24,6 +24,8 @@
     }
     return result;
   };
+  const validTabs=['Home','Activity','World','Packs','Collection','Bank','Forge','Pets','Ascendants','Community','Store','Settings'];
+  if(validTabs.includes(window.cbStagedInitialTab))s.tab=window.cbStagedInitialTab;
   window.cbOriginalContentReady=true;
   settleIdle(false);
   save();
