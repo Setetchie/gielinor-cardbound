@@ -73,6 +73,10 @@ jobs:
             spec: tests/progression.spec.js
             grep: '.*'
             executions: 350
+          - name: staged-foils
+            spec: tests/foil-progression.spec.js
+            grep: '.*'
+            executions: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
