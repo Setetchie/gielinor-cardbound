@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const explored=page=>page.evaluate(()=>{s.frontierLog.seen=[0,1,2,3,4,5];save();render()});
 const launch=async page=>{
   await page.goto('/Greenwake.html');
   await expect(page.locator('.gw-hero h1')).toHaveText('Greenwake');
@@ -50,6 +51,7 @@ test('Greenwake launch, catalog and region coverage stay local and error free',a
 test('Each habitat starts an owned activity, preserves its gate and settles after reload',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-12-18T20:00:00Z'));
   await launch(page);
+  await explored(page);
   for(const [name,id] of [['Woodcutting','greenwake_sapling'],['Mining','softstone_outcrop'],['Fishing','silverfin_shoal'],['Combat','bramble_rat'],['Sailing','greenwake_harbor_deliveries'],['Huntsmanship','hunt_frontier_vermin']]){
     await page.locator('.gw-skills button').filter({hasText:name}).click();
     await page.locator('.gw-open').first().click();
@@ -92,6 +94,7 @@ test('Exploration stays committed after reload, reveals once and remembers explo
   const start=Date.parse('2026-12-18T20:00:00Z');
   await page.clock.setFixedTime(start);
   await launch(page);
+  await page.evaluate(()=>s.frontierLog.seen=[0]);
   await page.locator('.v44-nav').getByRole('button',{name:/World/}).click();
   await page.getByRole('button',{name:'Location Exploration'}).click();
   await expect(page.getByText('Starshard Vault')).toHaveCount(0);
@@ -157,7 +160,9 @@ test('Active trials cap pledges at two and keep only Perfect favor on departure'
   await page.evaluate(()=>nav('Ascendants'));
   const domains=page.locator('.gw-book article');
   await expect(domains).toHaveCount(8);
-  await domains.nth(1).getByText('Test Perfect').click();
+  await explored(page);
+  for(let i=0;i<3;i++)await domains.nth(i).getByText('Claim binding').click();
+  await page.evaluate(()=>s.gwAscendants.favor[1]=85);
   for(let i=0;i<2;i++)await domains.nth(i).getByText('Pledge').click();
   await expect(domains.nth(2).getByText('Pledge')).toBeDisabled();
   const answers=['Hammer','Hatchet','Chart','Tracks','Pick','Bow','Rod','Journal'];
@@ -168,14 +173,15 @@ test('Active trials cap pledges at two and keep only Perfect favor on departure'
       const question=await page.locator('.gw-hero h1').innerText();
       await page.getByRole('button',{name:answers[situations.indexOf(question)],exact:true}).click();
     }
-    await expect(domains.nth(i)).toContainText('15/100');
+    await expect(domains.nth(i)).toContainText(i?'100/100':'15/100');
   }
   page.once('dialog',dialog=>dialog.accept());
   for(let i=0;i<2;i++)await domains.nth(i).getByText('Leave').click();
   await page.reload();
   await page.evaluate(()=>nav('Ascendants'));
   await expect(domains.first()).toContainText('0/100');
-  await expect(domains.nth(1)).toContainText('15/100');
+  await expect(domains.nth(1)).toContainText('100/100');
+  await expect(domains.nth(1)).toContainText('Perfect Foil');
   expect(await page.evaluate(()=>C.length)).toBe(203);
 });
 
@@ -200,6 +206,7 @@ test('Bramblefox tracking reaches the existing test pet journal, and routes have
 test('Illustrated atlas supports direct jumping, drag, discovery and region navigation',async({page})=>{
   await launch(page);
   await page.evaluate(()=>nav('World'));
+  await page.evaluate(()=>{s.visitedRegions=[1,2];render()});
   const map=page.locator('.cb-owner-map');
   await expect(map.locator('.gw-pin')).toHaveCount(6);
   await page.getByRole('button',{name:'Coast',exact:true}).click();
@@ -246,6 +253,7 @@ test('Waystone public entry opens the original world and touch guide',async({bro
       await route.fulfill({response});
     });
     await page.goto('https://setetchie.github.io/gielinor-cardbound/');
+    await expect(page.locator('.gw-tour').first()).toContainText('Individual test');
     await page.getByRole('button',{name:/How to play/}).tap();
     const guide=page.getByRole('dialog');
     await expect(guide).toBeVisible();
@@ -262,9 +270,9 @@ test('Regional packs expand without leaking locked cards and cover every activit
  const result=await page.evaluate(()=>{
    const before=regional.pool(0);
    const locked=regional.pool(1).length===0&&!before.some(c=>c.route!==0);
-   gw.visit(1);
+   s.frontierLog.seen.push(0);gw.visit(1);
    const mine=regional.pool(0).some(c=>c.specialty==='Mining')&&!regional.pool(0).some(c=>c.route===2);
-   gw.visit(2);
+   s.frontierLog.seen.push(1);gw.visit(2);
    const pools=regional.names.map((_,i)=>regional.pool(i));
    const ids=new Set(pools.flat().map(c=>c.id));
    return {locked,mine,unique:ids.size,actions:A.length,
@@ -314,7 +322,7 @@ test('Regional purchases, binding requirements and idle rewards use the live rul
  await launch(page);
  const check=await page.evaluate(()=>{
    const failures=[];
-   s.points=200000;
+   s.frontierLog.seen=[0,1,2,3,4,5];s.points=200000;
    for(const i of [0,1,2]){
      regional.visit(i);regional.choose(i);
      const ids=new Set(regional.pool(i).map(c=>c.id));
@@ -343,3 +351,68 @@ test('Regional purchases, binding requirements and idle rewards use the live rul
  });
  expect(check).toEqual([]);
 });
+
+test('Fog clears along six connected paths and gates all eight Ascendants',async({page})=>{
+ await launch(page);
+ await page.evaluate(()=>{gw.visit(1);regional.visit(2);gw.begin('softstone_outcrop');gwOath.claim(0);gwOath.swap(0);nav('World');cbOwnerWorld('map')});
+ expect(await page.evaluate(()=>[regional.pool(1).length,regional.pool(2).length,s.gwAscendants.cards.length,s.gwAscendants.active.length,s.idle?.activityId==='softstone_outcrop'])).toEqual([0,0,0,0,false]);
+ await expect(page.locator('.gw-cloud.dense')).toHaveCount(5);
+ await expect(page.locator('.gw-cloud.thin')).toHaveCount(1);
+ for(let i=0;i<6;i++){
+   expect(await page.evaluate(i=>{
+     const route=i%3,reqLevel=i<3?15:30;
+     return regional.gate({route,reqLevel});
+   },i)).toBe(i);
+   await page.evaluate(i=>{gw.preview(i);gw.explore();if(s.frontierLog.trip?.id!==i)throw Error('wrong trail');s.frontierLog.trip.end=Date.now()-1;save()},i);
+   await page.reload();
+   await expect(page.locator('.gw-reveal')).toHaveCount(1);
+   await page.evaluate(()=>{gw.acknowledge();nav('World');cbOwnerWorld('map')});
+   await expect(page.locator('.gw-cloud.dense,.gw-cloud.thin')).toHaveCount(5-i);
+   expect(await page.evaluate(i=>regional.gate({route:i%3,reqLevel:i<3?15:30}),i)).toBeNull();
+   expect(await page.evaluate(()=>regional.names.map((_,j)=>!!regional.pool(j).length))).toEqual([true,true,i>=1]);
+ }
+ expect(await page.evaluate(()=>{for(let i=0;i<8;i++){gwOath.claim(i);gwOath.claim(i)}return s.gwAscendants.cards.length})).toBe(8);
+});
+test('Bank Foil choice and exact preset restore change combat power once',async({page})=>{
+ await launch(page);
+ await page.evaluate(()=>{s.owned.ashwood_bow=2;s.foils.ashwood_bow=1;nav('Bank');cbOwnerGear('ashwood_bow')});
+ await page.getByRole('button',{name:/Equip Standard/}).click();
+ const damage=()=>page.evaluate(()=>rewardFor({kind:'Combat',hp:96000}));
+ const standard=await damage();
+ await page.evaluate(()=>cbOwnerGear('ashwood_bow'));
+ await page.getByRole('button',{name:/Equip Foil/}).click();
+ expect((await damage())-standard).toBeCloseTo(await page.evaluate(()=>5*B.ashwood_bow.power),0);
+ page.once('dialog',d=>d.accept('Shimmer'));
+ await page.evaluate(()=>{cbSaveLoadoutPreset();equip('ashwood_bow',false)});
+ await page.reload();
+ expect(await damage()).toBe(standard);
+ expect(await page.evaluate(()=>{cbEquipLoadoutPreset(s.loadoutPresets[0].id);return s.equippedFoil.weapon})).toBe(true);
+ await page.evaluate(()=>{s.owned.ashwood_bow=1;cbOwnerGear('ashwood_bow')});
+ await expect(page.getByRole('button',{name:/Equip Standard/})).toHaveCount(0);
+});
+
+
+test('Each expedition oath caps favor, retains its Foil and survives reload',async({page})=>{
+ await launch(page);
+ await explored(page);
+ await page.evaluate(()=>{
+   const t=s.gwAscendants;
+   const random=Math.random;
+   try{
+     Math.random=()=>.999;
+     for(let i=0;i<8;i++){
+       gwOath.claim(i);gwOath.swap(i);
+       t.favor[i]=95;
+       gwOath.start(i);
+       for(const j of [0,1,2])gwOath.answer(j);
+       gwOath.swap(i);
+     }
+   }finally{Math.random=random}
+ });
+ await page.reload();
+ const state=await page.evaluate(()=>s.gwAscendants);
+ expect(state.active).toEqual([]);
+ expect(state.perfect).toEqual([0,1,2,3,4,5,6,7]);
+ expect(Object.values(state.favor)).toEqual(Array(8).fill(100));
+});
+

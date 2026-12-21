@@ -4,10 +4,17 @@ const PRESET_SLOTS=['head','cape','neck','ammo','weapon','body','shield','legs',
 if(!Array.isArray(s.loadoutPresets))s.loadoutPresets=[];
 function cleanName(v){return String(v||'').trim().slice(0,28)}
 function presetSnapshot(){const equipment={};for(const slot of PRESET_SLOTS)equipment[slot]=s.equipped?.[slot]||null;return equipment}
-window.cbSaveLoadoutPreset=function(){const suggested=`Loadout ${s.loadoutPresets.length+1}`;const name=cleanName(prompt('Name this loadout:',suggested));if(!name)return;const equipment=presetSnapshot();if(!Object.values(equipment).some(Boolean))return toast('Equip at least one item before saving a loadout');s.loadoutPresets.push({id:`preset_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name,equipment,created:Date.now()});save();render();toast(`${name} saved`)};
+window.cbSaveLoadoutPreset=function(){const suggested=`Loadout ${s.loadoutPresets.length+1}`;const name=cleanName(prompt('Name this loadout:',suggested));if(!name)return;const equipment=presetSnapshot();if(!Object.values(equipment).some(Boolean))return toast('Equip at least one item before saving a loadout');s.loadoutPresets.push({id:`preset_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name,equipment,variants:{...s.equippedFoil},created:Date.now()});save();render();toast(`${name} saved`)};
 window.cbEquipLoadoutPreset=function(id){const p=s.loadoutPresets.find(x=>x.id===id);if(!p)return;const weapon=p.equipment?.weapon||null;
 if(!weapon||own(weapon))cbCombat.settleBeforeWeaponChange(weapon);
-const missing=[];for(const slot of PRESET_SLOTS){const item=p.equipment?.[slot]||null;if(item&&!own(item)){missing.push(B[item]?.name||item);continue}s.equipped[slot]=item;}save();render();if(missing.length)toast(`${p.name} equipped • Missing: ${missing.join(', ')}`);else toast(`${p.name} equipped`)};
+if(window.CARDBOUND_ORIGINAL_MODE&&s.idle?.activityId)settleIdle(false);
+const missing=[];for(const slot of PRESET_SLOTS){const item=p.equipment?.[slot]||null;if(item&&!own(item)){missing.push(B[item]?.name||item);continue}if(window.CARDBOUND_ORIGINAL_MODE){
+ const count=item?foilCount(item):0;
+ const foil=!!item&&(p.variants?.[slot]??(count===s.owned[item]));
+ if(item&&(foil?!count:s.owned[item]<=count)){missing.push(B[item].name+' variant');continue}
+ s.equippedFoil[slot]=foil;
+}
+s.equipped[slot]=item;}save();render();if(missing.length)toast(`${p.name} equipped • Missing: ${missing.join(', ')}`);else toast(`${p.name} equipped`)};
 window.cbRenameLoadoutPreset=function(id){const p=s.loadoutPresets.find(x=>x.id===id);if(!p)return;const name=cleanName(prompt('Rename loadout:',p.name));if(!name)return;p.name=name;save();render();toast(`Renamed to ${name}`)};
 window.cbDeleteLoadoutPreset=function(id){const p=s.loadoutPresets.find(x=>x.id===id);if(!p)return;if(!confirm(`Delete loadout "${p.name}"?`))return;s.loadoutPresets=s.loadoutPresets.filter(x=>x.id!==id);save();render();toast(`${p.name} deleted`)};
 window.cbOverwriteLoadoutPreset=function(id){const p=s.loadoutPresets.find(x=>x.id===id);if(!p)return;p.equipment=presetSnapshot();save();render();toast(`${p.name} updated from current equipment`)};

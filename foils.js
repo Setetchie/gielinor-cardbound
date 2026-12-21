@@ -10,7 +10,14 @@ add=function(id,opts){baseAdd(id);if(opts?.foil){s.foils[id]=(s.foils[id]||0)+1;
 const baseOpenPack=openPack;
 openPack=function(n){settleIdle(false);const p=packs[n];if(s.points<p.cost)return toast('Not enough points');s.points-=p.cost;s.packs++;const q=[];for(let i=0;i<p.n;i++){const r=roll(p.o),pool=C.filter(c=>c.rarity===r),c=pool[Math.floor(Math.random()*pool.length)],foil=Math.random()<FOIL_RATE;add(c.id,{foil});q.push({...c,count:own(c.id),foil,foilCount:foilCount(c.id)})}save();render();showPackOpening(n,q)};
 const baseEquip=equip;
-equip=function(id,foil){const c=B[id];if(!c?.slot)return;baseEquip(id);if(s.equipped[c.slot]===id)s.equippedFoil[c.slot]=!!foil&&foilCount(id)>0;save();render();};
+equip=function(id,foil){const c=B[id];if(!c?.slot)return;
+if(window.CARDBOUND_ORIGINAL_MODE){
+ const count=foilCount(id),normal=(s.owned[id]||0)-count;
+ foil=foil??(normal===0);
+ if((foil?count:normal)<=0)return toast('Variant unavailable');
+ if(s.idle?.activityId)settleIdle(false);
+}
+baseEquip(id);if(s.equipped[c.slot]===id)s.equippedFoil[c.slot]=!!foil&&foilCount(id)>0;save();render();};
 const baseUnequip=unequip;
 unequip=function(slot){baseUnequip(slot);delete s.equippedFoil[slot];save();};
 // Apply foil bonus to equipped gear power.

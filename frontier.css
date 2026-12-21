@@ -115,3 +115,11 @@
 .gw-filter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .gw-filter select{min-width:0;flex:1;min-height:44px;color:#f4eada;background:#14342e;border:1px solid #466b60;border-radius:10px;padding:6px}
 
+
+.gw-atlas{overflow:hidden;isolation:isolate}
+.gw-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#ffdf94;stroke-width:.48;stroke-dasharray:1 1;filter:drop-shadow(0 1px 2px #122e25)}
+.gw-cloud{position:absolute;transform:translate(-50%,-50%);width:44%;height:62%;pointer-events:none;background:radial-gradient(ellipse closest-side,#e2eeeb 42%,#afc7cb 60%,transparent 100%)}
+.gw-cloud.thin{opacity:.43}
+.gw-atlas .gw-pin{z-index:1}
+.gw-perfect{background:linear-gradient(115deg,#173950,#276661,#573874)!important;color:#fff!important;border:1px solid #aafcea!important}
+

@@ -85,9 +85,12 @@ function expand(cards,add){
    add(key(name),name,'Monster',null,rank[tier],'✧',0,{route,global:true,hp:[15,40,85][tier],family:['Briarborn','Deepkin','Tideborn'][route],insignia:'✧'});
  }
 }
-const visited=i=>i===0||s.visitedRegions?.includes(i);
+const seen=i=>!!s.frontierLog?.seen.includes(i);
+const visited=i=>!!names[i]&&(i===0||!!s.visitedRegions?.includes(i)||seen(i-1)||seen(i));
+const gate=a=>!visited(a.route)?a.route-1:(a.reqLevel||1)>1&&!seen(a.route)?a.route:
+ (a.reqLevel||1)>=30&&!seen(a.route+3)?a.route+3:null;
 function visit(i){
- if(names[i]&&!visited(i)){
+ if(visited(i)&&!s.visitedRegions?.includes(i)){
    s.visitedRegions=[...(s.visitedRegions||[]),i];
    save();
  }
@@ -107,7 +110,7 @@ function bonus(a){
  return n;
 }
 const baseReward=rewardFor;
-rewardFor=a=>baseReward(a)+bonus(a);
+rewardFor=a=>baseReward(a)+bonus(a)+(window.gwFavor?.(a)?.points||0);
 const slot=k=>({head:'Head',body:'Body',legs:'Legs',weapon:'Main Hand',shield:'Off Hand',feet:'Boots',neck:'Jewelry',cape:'Back',tool:'Tool'})[k]||k;
 const marks={
  weapon:'M5 28L24 9L28 4L27 11L9 29M4 20L13 29',
@@ -129,7 +132,7 @@ function medallion(c){
  const d=marks[c.slot]||marks[c.specialty||c.kind]||marks.Monster;
  return `<svg viewBox="0 0 32 32" width="70%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`;
 }
-window.regional={names,expand,visited,visit,pool,sources,bonus,label,medallion,slot,
+window.regional={names,expand,gate,visited,visit,pool,sources,bonus,label,medallion,slot,
  get current(){return current},
  choose(i){if(!visited(i))return;current=i;render()},
  browse(i){if(visited(i))current=i;nav('Packs')},

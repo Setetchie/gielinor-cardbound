@@ -49,12 +49,12 @@ function active(){
 }
 function home(){
   return `<div class="gw">${start()}
-    <button class="gw-tour" onclick="document.querySelector('#gw-ledger').showModal()"><span>How to play</span><small>Regional Trails · 19 Dec 2026  ↗</small></button>
-    ${tripStatus()}${active()}
+    <button class="gw-tour" onclick="document.querySelector('#gw-ledger').showModal()"><span>How to play</span><small>${window.gwIndividual?'Individual test · 20 Dec 2026':'Mistbound Paths · 19 Dec 2026'}  ↗</small></button>
+    ${window.gwIndividual?'<p class="gw-story">Private test save · Trails take 2 minutes. Open Pets for companions or Forge for crafting.</p>':''}${tripStatus()}${active()}
     <div class="gw-heading"><h2>Field routes</h2><button onclick="nav('World')">World map ↗</button></div>
     <div class="gw-places">${places.map((p,i)=>{
       const rows=tasks(p);
-      return `<button class="gw-place" onclick="gw.visit(${i})">${plate(p.art)}<span><small>${p.tag}</small><strong>${p.name}</strong><em>${rows.filter(available).length} ready · ${rows.filter(a=>owned(a.id)).length}/${rows.length} collected</em></span><b>›</b></button>`;
+      return `<button class="gw-place" onclick="gw.visit(${i})">${plate(p.art)}<span><small>${p.tag}</small><strong>${p.name}</strong><em>${regional.visited(i)?rows.filter(available).length+" ready":"Locked · Explore "+trails[i-1][0]} · ${rows.filter(a=>owned(a.id)).length}/${rows.length} collected</em></span><b>›</b></button>`;
     }).join('')}</div>
     <div class="gw-heading"><h2>Skill journal</h2><button onclick="nav('Activity')">Activities ↗</button></div>
     <div class="gw-skills">${skills.map(([kind,n])=>`<button onclick="gw.visit(${places.findIndex(p=>tasks(p).some(a=>a.kind===kind))},'${kind}')">${plate(n)}<b>${label(kind)}</b><small>Level ${level(kind)}</small></button>`).join('')}</div>
@@ -67,13 +67,13 @@ function loadout(){
   const presets=s.loadoutPresets||[];
   const text=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   return `<details class="gw-kit"><summary>Loadout · ${B[s.equipped.weapon]?.name||'Unarmed'} · ${power()} Power</summary>
-    <p>${Object.values(s.equipped).filter(id=>B[id]).map(id=>B[id].name).join(' · ')||'No gear equipped'}</p>
+    <p>${Object.values(s.equipped).filter(id=>B[id]).map(id=>B[id].name+(s.equippedFoil[B[id].slot]?" ✦ Foil":"")).join(' · ')||'No gear equipped'}</p>
     ${presets.map((p,i)=>`<button onclick="cbEquipLoadoutPreset(s.loadoutPresets[${i}].id)">Equip ${text(p.name)}</button>`).join('')}
     <button onclick="cbOwnerSaveLoadout()">Save current loadout</button></details>`;
 }
 function rates(a){
   const seconds=cycleSeconds(a),points=rewardFor(a),xp=cbCombat.encounterXP(a);
-  return `<div class="gw-rates"><span>${xp} XP · ${points} points / ${seconds}s</span>
+  return `${window.gwFavor?.(a)?.points?`<p>${gwFavor(a).label}</p>`:""}<div class="gw-rates"><span>${xp} XP · ${points} points / ${seconds}s</span>
    <span>${Math.floor(3600*xp/seconds).toLocaleString()} XP · ${Math.floor(3600*points/seconds).toLocaleString()} points / hour</span></div>`;
 }
 
@@ -81,13 +81,14 @@ function rates(a){
 function task(a){
   const active=s.idle?.activityId===a.id, missing=(a.reqCards||[]).filter(id=>!owned(id));
   const k=a.reqSkill||a.kind, req=a.reqLevel||1;
-  const reasons=[!owned(a.id)&&'Collect this binding',level(k)<req&&`${label(k)} level ${req}`,...missing.map(id=>B[id].name)].filter(Boolean);
+  const gate=regional.gate(a);
+  const reasons=[gate!==null&&"Explore "+trails[gate][0],!owned(a.id)&&'Collect this binding',level(k)<req&&`${label(k)} level ${req}`,...missing.map(id=>B[id].name)].filter(Boolean);
   const open=selected===a.id;
   return `<article class="gw-task ${active?'gw-live':''}">
     <button class="gw-open" aria-expanded="${open}" onclick="gw.details('${a.id}')">${plate(a)}
     <span><small>${label(a.kind)} · Lv ${req}</small><strong>${a.name}</strong><em>${active?'Active':available(a)?'Ready':reasons.join(' · ')||'Locked'}</em></span><b>${open?'−':'+'}</b></button>
     ${open?`<div class="gw-detail"><p>${regional.bonus(a)?'Equipment +'+regional.bonus(a)+' points per action · ':''}${a.rarity} · ${a.family||a.sailingCategory||label(a.kind)}</p>${rates(a)}${loadout()}
-      ${active?'<button onclick="stopIdle()">Stop activity</button>':available(a)?`<button onclick="gw.begin('${a.id}')">${s.idle?.activityId?'Switch activity':'Start activity'}</button>`:`<button onclick="regional.browse(${a.route})">Browse packs</button>`}
+      ${active?'<button onclick="stopIdle()">Stop activity</button>':available(a)?`<button onclick="gw.begin('${a.id}')">${s.idle?.activityId?'Switch activity':'Start activity'}</button>`:gate!==null?`<button onclick="gw.seek(${gate})">Explore ${trails[gate][0]}</button>${regional.visited(a.route)&&!owned(a.id)?`<button onclick="regional.browse(${a.route})">Browse packs</button>`:""}`:`<button onclick="regional.browse(${a.route})">Browse packs</button>`}
     </div>`:''}</article>`;
 }
 function route(){
@@ -95,7 +96,7 @@ function route(){
   return `<div class="gw">
    <div class="cb-context"><button class="secondary" onclick="gw.back()">← All routes</button><b>${filter?label(track(filter))+' · Lv '+level(track(filter))+' · '+(s.xp[track(filter)]||0)+' / '+(20+level(track(filter))**2*8)+' XP':rows.filter(available).length+' / '+rows.length+' ready'}</b></div>
    <div class="gw-hero gw-small">${plate(p.art)}<div><small>${p.tag}</small><h1>${p.name}</h1></div></div>
-   <p class="gw-story">${p.story}</p><button class="gw-tour" onclick="regional.browse(${region})">Browse ${p.name} packs ↗</button>
+   <p class="gw-story">${p.story}</p>${regional.visited(region)?`<button class="gw-tour" onclick="regional.browse(${region})">Browse ${p.name} packs ↗</button>`:`<button class="gw-tour" onclick="gw.seek(${region-1})">Locked · Explore ${trails[region-1][0]} ↗</button>`}
    <div class="gw-tabs">${['',...new Set(rows.map(a=>a.kind))].map(k=>`<button aria-pressed="${filter===k}" onclick="gw.visit(${region},'${k}')">${label(k)||'All'}</button>`).join('')}</div>
    ${filter?journey(filter):''}
    ${rows.filter(a=>!filter||a.kind===filter).sort((a,b)=>Number(available(b))-Number(available(a))||(a.reqLevel||1)-(b.reqLevel||1)).map(task).join('')}
@@ -125,11 +126,11 @@ function guide(){
       const live=s.equipped[c.slot]===c.id;
       return `<article class="gw-task">
         <button class="gw-open" aria-expanded="${selected===c.id}" onclick="gw.details('${c.id}')">${plate(c)}<span><small>${c.rarity} · ${owned(c.id)?'Owned ×'+s.owned[c.id]:'Missing'}</small><strong>${c.name}</strong><em>${role(c)}${c.slot?' · '+regional.slot(c.slot):''}</em></span><b>${selected===c.id?'−':'+'}</b></button>
-        ${selected===c.id?`<div class="gw-detail"><p>${regional.describe(c)}</p>
-          <p>${regional.visited(c.route)?'Found in '+regional.sources(c).join(', ')+' · '+sources.join(' · '):'Visit '+places[c.route].name+' to unlock packs'}</p>
+        ${selected===c.id?`<div class="gw-detail"><p>${regional.describe(c)}</p><p>Standard ×${(s.owned[c.id]||0)-foilCount(c.id)} · Foil ×${foilCount(c.id)}</p>
+          <p>${regional.visited(c.route)?'Found in '+regional.sources(c).join(', ')+' · '+sources.join(' · '):'Explore '+trails[c.route-1][0]+' to unlock packs'}</p>
         ${unlocks.length?`<p>Required for ${unlocks.join(' · ')}</p>`:''}
         ${index>=0?`<button onclick="gw.find('${c.id}',${index})">Visit ${places[index].name}</button>`:
-          c.slot&&owned(c.id)?`<button ${live?'disabled':''} onclick="equip('${c.id}')">${live?'Equipped':'Equip'}</button>`:
+          c.slot&&owned(c.id)?gw.variants(c):
           `<button onclick="regional.visited(${c.route})?regional.browse(${c.route}):gw.visit(${c.route})">${regional.visited(c.route)?'Browse packs':'Visit route'}</button>`}</div>`:''}
       </article>`;
     }).join('')||'<p>No bindings match these filters.</p>'}</div>
@@ -147,10 +148,16 @@ function journey(k){
 const trails=[
   ['Veiled Grove Trail','Whisperwillow Hollow',1,'Woodcutting','Lantern beetles nest among the willow roots.'],
   ['Cut-stone Descent','Starshard Vault',2,'Mining','A seam of blue crystal lights the ruined gate.'],
-  ['Saltwind Passage','Silverfin Sound',3,'Fishing','Meet the shoal where the freshwater meets the tide.']
+  ['Saltwind Passage','Silverfin Sound',3,'Fishing','Meet the shoal where the freshwater meets the tide.'],
+  ['Rootbridge','Emerald Canopy',1,'Woodcutting','The canopy opens to the high forest.'],
+  ['Crystal Stair','Echo Foundry',2,'Mining','An old furnace glows beneath the vault.'],
+  ['Reef Crossing','Moonpool Anchorage',3,'Fishing','Quiet water shelters the outer fleet.']
 ];
-const duration=2*60*60*1000;
+const duration=window.gwIndividual?120000:7200000;
 const log=s.frontierLog??={seen:[],trip:null,reveal:null};
+const known=i=>log.seen.includes(i)||(i<3?regional.visited(i):log.seen.includes(i-3));
+const nextPaths=i=>[i<2?i+1:null,i<3?i+3:null].filter(n=>n!==null);
+const leads=i=>nextPaths(i).map(n=>'<button onclick="gw.preview('+n+')">'+(log.seen.includes(n)?trails[n][1]:trails[n][0])+' →</button>').join('');
 let path=0;
 function settleTrip(){
   if(!log.trip||Date.now()<log.trip.end)return false;
@@ -161,7 +168,7 @@ function settleTrip(){
 function tripStatus(){
   if(log.reveal!==null){
     const [trail,name,art,skill,story]=trails[log.reveal];
-    return `<aside class="gw gw-reveal"><div class="gw-hero gw-small">${illustration(3+log.reveal)}<div><small>LOCATION DISCOVERED • ${skill}</small><h1>${name}</h1></div></div><p>${story}</p><button onclick="gw.acknowledge()">Record in journal</button></aside>`;
+    return `<aside class="gw gw-reveal"><div class="gw-hero gw-small">${illustration(3+log.reveal%3)}<div><small>LOCATION DISCOVERED • ${skill}</small><h1>${name}</h1></div></div><p>${story}</p><button onclick="gw.acknowledge()">Record in journal</button></aside>`;
   }
   if(!log.trip)return '';
   const left=Math.max(0,log.trip.end-Date.now());
@@ -171,12 +178,13 @@ function tripStatus(){
 }
 function trailView(){
   const mode=JSON.parse(sessionStorage.cbOwnerV45||'{}').world;
-  if(mode==='list')return `<section class="gw"><h2>Location Exploration</h2>${trails.map(([trail,name,art],i)=>`<button class="gw-place" onclick="gw.preview(${i})">${plate(art)}<span><small>${places[i].name}</small><strong>${log.seen.includes(i)?name:trail}</strong><em>${log.seen.includes(i)?'Explored':'Discovered · View details'}</em></span>›</button>`).join('')}</section>`;
+  if(mode==='list')return `<section class="gw"><h2>Location Exploration</h2>${trails.map(([trail,name,art],i)=>!known(i)?"":`<button class="gw-place" onclick="gw.preview(${i})">${plate(art)}<span><small>${places[i%3].name}</small><strong>${log.seen.includes(i)?name:trail}</strong><em>${log.seen.includes(i)?'Explored':'Discovered · View details'}</em></span>›</button>`).join('')}</section>`;
+  if(!known(path))path=0;
   const [trail,name,art,skill,story]=trails[path];
   return `<section class="gw"><div class="cb-context"><button onclick="cbOwnerWorld('list')">← Locations</button></div>
-    <div class="gw-hero gw-small">${log.seen.includes(path)?illustration(3+path):plate(art)}<div><small>${places[path].name}</small><h1>${log.seen.includes(path)?name:trail}</h1></div></div>
-    ${log.seen.includes(path)?`<p>${story}</p><button onclick="gw.travel(${path})">Visit field route</button>`:
-      `<p class="gw-story">${places[path].story}</p><p>2 hours · Trail midpoint at 1 hour · Cannot stop</p>
+    <div class="gw-hero gw-small">${log.seen.includes(path)?illustration(3+path%3):plate(art)}<div><small>${places[path%3].name}</small><h1>${log.seen.includes(path)?name:trail}</h1></div></div>
+    ${log.seen.includes(path)?`<p>${story}</p><button onclick="gw.travel(${path%3})">Visit field route</button><p>${path<3?"Advanced activities unlocked"+(path<2?" · "+places[path+1].name+" open":""):"Level 30+ routes uncovered"} · Check Ascendants for new bindings</p>${leads(path)}`:
+      `<p class="gw-story">${places[path%3].story}</p><p>${window.gwIndividual?'2 minutes · Test clock · Midpoint at 1 minute':'2 hours · Trail midpoint at 1 hour'} · Cannot stop</p>
       <button class="primary" onclick="gw.explore()" ${log.trip||log.reveal!==null?'disabled':''}>Begin Exploration</button>`}
   </section>`;
 }
@@ -191,14 +199,21 @@ function chart(){
   const canvas=panel.querySelector('.cb-owner-map-canvas');
   if(canvas){
     canvas.classList.add('gw-atlas');
-    const pos=[[17,50],[49,36],[74,77]],fog=[[29,19],[76,23],[51,89]];
-    canvas.innerHTML=`<div class="gw-fog" aria-label="Undiscovered territory"></div>`+places.map((place,i)=>{
-      const found=log.seen.includes(i);
-      return `<button class="gw-pin" style="left:${pos[i][0]}%;top:${pos[i][1]}%" onclick="gw.travel(${i})">
-        <b>${place.name}</b><small>${place.kinds.join(' · ')}</small></button>
-        <button class="gw-pin gw-landmark ${found?'gw-found':'gw-mist'}" style="left:${fog[i][0]}%;top:${fog[i][1]}%" onclick="gw.preview(${i})">
+    const pos=[[17,50],[49,36],[74,77]],nodes=[[29,19],[76,23],[51,89],[15,81],[53,11],[88,49]];
+    const at=([x,y])=>'left:'+x+'%;top:'+y+'%';
+    const link=([x,y],[u,v])=>`<path d="M${x} ${y} L${u} ${v}"/>`;
+    const lines=nodes.map((p,i)=>known(i)?link(i>=3?nodes[i-3]:pos[i],p)+(i<2&&log.seen.includes(i)?link(p,pos[i+1]):''):'').join('');
+    canvas.innerHTML=`<svg class="gw-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>`+
+      pos.map((p,i)=>regional.visited(i)?'':`<div class="gw-cloud" style="${at(p)}" aria-label="Locked region"></div>`).join('')+
+      nodes.map((p,i)=>log.seen.includes(i)?'':`<div style="${at(p)}" class="gw-cloud ${known(i)?'thin':'dense'}" aria-label="${known(i)?'Discovered':'Undiscovered'}"></div>`).join('')+
+      places.map((place,i)=>`<button class="gw-pin" style="${at(pos[i])}" onclick="gw.travel(${i})">
+        <b>${regional.visited(i)?place.name:'Locked region'}</b><small>${regional.visited(i)?place.kinds.join(' · '):'Explore '+trails[i-1][0]}</small></button>`).join('')+
+      nodes.map((p,i)=>{
+        if(!known(i))return '';
+        const found=log.seen.includes(i);
+        return `<button class="gw-pin gw-landmark ${found?'gw-found':'gw-mist'}" style="${at(p)}" onclick="gw.preview(${i})">
         <b>${found?trails[i][1]:'Explore'}</b><small>${found?'Explored':trails[i][0]}</small></button>`;
-    }).join('');
+      }).join('');
     const toolbar=panel.querySelector('.cb-map-tools');
     toolbar.insertAdjacentHTML('afterend',`<div class="gw-jump">${['Forest','Caverns','Coast'].map((name,i)=>`<button onclick="gw.focus(${i})">${name}</button>`).join('')}</div>`);
   }
@@ -207,9 +222,10 @@ function chart(){
   return tripStatus()+panel.innerHTML;
 }
 const tripActions={
-  preview(i){path=i;cbOwnerWorld('exploration')},
+  seek(i){nav('World');while(i>0&&!known(i))i=i>=3?i-3:i-1;gw.preview(i)},
+  preview(i){if(!known(i))return;path=i;cbOwnerWorld('exploration')},
   explore(){
-    if(log.trip||log.seen.includes(path)||log.reveal!==null)return;
+    if(!known(path)||log.trip||log.seen.includes(path)||log.reveal!==null)return;
     log.trip={id:path,end:Date.now()+duration};save();render();
   },
   acknowledge(){log.reveal=null;save();render()}
@@ -278,6 +294,17 @@ cbRegisterPage('World',()=>chart()+`<section class="gw"><div class="gw-heading">
 
 window.gw={
  ...tripActions,
+ variants(c,modal=false){
+   return [false,true].map(foil=>{
+     const count=foil?foilCount(c.id):(s.owned[c.id]||0)-foilCount(c.id);
+     if(!count)return '';
+     const live=s.equipped[c.slot]===c.id&&!!s.equippedFoil[c.slot]===foil;
+     const title=foil?'Foil':'Standard';
+     const close=modal?"this.closest('.v44-modal-wrap').remove();":"";
+     return `<button class="${foil?'gw-perfect':''}" ${live?'disabled':''} onclick="${close}equip('${c.id}',${foil})">${live?'Equipped':'Equip'} ${title} ×${count}${foil&&c.power?' · +5% power':''}</button>`+
+       (modal?`<button onclick="cbOwnerAssignLoadout('${c.id}',${foil})">Assign ${title} to loadout</button>`:'');
+   }).join('');
+ },
  focus(i){
    const map=document.querySelector('.gw-atlas')?.parentElement;
    const pin=map?.querySelectorAll('.gw-pin:not(.gw-landmark)')[i];
@@ -298,9 +325,9 @@ function packStore(){
   const regionId=regional.current,eligible=regional.pool(regionId);
   const titles=['Wayfarer’s Cache','Binder’s Cache','Frontier Reliquary'];
   return `<div class="gw"><div class="gw-hero gw-small">${plate(8)}<div><small>${s.points.toLocaleString()} PACK POINTS</small><h1>Binding packs</h1></div></div>
-    <div class="gw-tabs">${places.map((p,i)=>`<button aria-pressed="${regionId===i}" onclick="${regional.visited(i)?'regional.choose':'gw.travel'}(${i})">${regional.visited(i)?'':'Visit · '}${p.name}</button>`).join('')}</div>
+    <div class="gw-tabs">${places.map((p,i)=>`<button aria-pressed="${regionId===i}" onclick="${regional.visited(i)?'regional.choose':'gw.travel'}(${i})">${regional.visited(i)?'':'Locked · '}${p.name}</button>`).join('')}</div>
     <h2>${places[regionId].name}</h2>
-    <p class="gw-story">${eligible.filter(c=>!c.global).length} regional + ${eligible.filter(c=>c.global).length} unlocked global bindings. Every tier uses this pool. Each draw rolls its own rarity. Visit other routes to expand the global pool.</p>
+    <p class="gw-story">${eligible.filter(c=>!c.global).length} regional + ${eligible.filter(c=>c.global).length} unlocked global bindings. Every tier uses this pool. Each draw rolls its own rarity. Explore trails to expand the global pool.</p>
     ${Object.entries(packs).map(([name,p],i)=>`<article class="gw-task">
       <div class="gw-open">${plate([0,2,5][i])}<span><small>${p.n} cards</small><strong>${titles[i]}</strong><em>${p.cost.toLocaleString()} points</em></span></div>
       <div class="gw-detail">

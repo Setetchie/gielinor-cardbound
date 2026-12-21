@@ -118,7 +118,7 @@ window.cbOriginalLabel=k=>({Woodcutting:'Woodcraft',Slayer:'Huntsmanship',Bank:'
 
 // Patch requirement helper for Huntsmanship contracts with required creature bindings.
 const baseMeets=window.cb2Meets||((x)=>!x.reqSkill||(s.skills[x.reqSkill]||1)>=(x.reqLevel||1));
-window.cbOriginalMeets=function(a){return baseMeets(a)&&(a.reqCards||[]).every(id=>own(id)>0)};
+window.cbOriginalMeets=function(a){return (!A.some(x=>x.id===a.id)||regional.gate(B[a.id])===null)&&baseMeets(a)&&(a.reqCards||[]).every(id=>own(id)>0)};
 try{cb2Meets=cbOriginalMeets}catch{};
 
 save();
