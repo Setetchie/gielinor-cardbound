@@ -15,7 +15,7 @@ function sheetFor(card){
   if(equipmentIndex>=0)return ['gear',equipmentIndex,4,false];
   if(resourceIndex>=0)return ['resources',resourceIndex,4,false];
   if(Object.prototype.hasOwnProperty.call(fauna,card.id))return ['creatures',fauna[card.id],3,false];
-  if(Object.prototype.hasOwnProperty.call(sameResource,card.id))return ['resources',sameResource[card.id],4,true];
+  if(Object.prototype.hasOwnProperty.call(sameResource,card.id))return ['resources',sameResource[card.id],4,false];
   if(card.id==='woodcutter_hatchet')return ['landscapes',1,3,false];
   const activity=typeof A!=='undefined'?A.find(a=>a.id===card.id):null;
   const kind=card.profession||card.kind||activity?.kind||(card.type==='Monster'||card.type==='Boss'?'Combat':null);

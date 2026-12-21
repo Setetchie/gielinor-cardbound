@@ -33,3 +33,9 @@ test('Pack reveals and equipment views use the same established card art',async(
   await page.evaluate(()=>{document.querySelector('.v44-modal-wrap').remove();nav('Packs');const old=Math.random;Math.random=()=>0;try{openPack('Wayfarer')}finally{Math.random=old}});
   await expect(page.locator('.pack-modal .cb-approved-art').first()).toHaveAttribute('data-sheet','gear');
 });
+
+test('previously illustrated resource families retain their existing images after unlocking',async({page})=>{
+  await page.evaluate(()=>{s.greenwakeWorld.warden=true;s.regionState={highest:3,selected:'coast',milestones:{},discoveries:{}};save()});await page.reload();
+  const result=await page.evaluate(()=>['greenwake_softstone','ridge_ironvein','greenwake_gloam_seam','coast_silverfin','greenwake_reedscale','greenwake_glasswater_eel','coast_tideglass'].map(id=>{const container=document.createElement('div');container.innerHTML=cardImage(B[id]);const icon=container.firstElementChild;return {id,kind:icon.dataset.artKind,sheet:icon.querySelector('.cb-approved-art').dataset.sheet}}));
+  expect(result).toHaveLength(7);expect(result.every(x=>x.kind==='established'&&x.sheet==='resources')).toBe(true);
+});
