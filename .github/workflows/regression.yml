@@ -77,6 +77,10 @@ jobs:
             spec: tests/foil-progression.spec.js
             grep: '.*'
             executions: 300
+          - name: staged-regions
+            spec: tests/regions-progression.spec.js
+            grep: '.*'
+            executions: 650
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -1,5 +1,7 @@
 # Greenwake staged progression test
 
+**Later development update:** The multi-Region prototype and its current limitations are documented in `docs/MULTI_REGION_WORKING_CONTENT_2026-12-20.md`. The Greenwake-only details below describe the earlier published checkpoint.
+
 Setetchie selected the staged Greenwake progression for the public test on 2026-12-20. The test is available at `progression/`, separately from the illustrated Regional Trails preview. Their browser saves are isolated so either test can continue without overwriting the other.
 
 This is an early Greenwake slice, not a complete playthrough. It introduces Woodcutting, Trails, basic Combat and Artisanry, with the Thornshell Matriarch and an initial exploration investigation chain. Mining and Caravans belong to the later mountain Region; Fishing and Sailing to the coastal Region; Huntsmanship arrives later. Those Regions and their unlocks are not yet implemented in this build. The starter cards and points are a development seed, and balance values are provisional.

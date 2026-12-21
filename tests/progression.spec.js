@@ -21,7 +21,7 @@ test('staged build starts with Greenwake content and no runtime errors', async (
 test('a player can start a Woodcutting activity from the mobile layout', async ({ page }) => {
   await page.locator('.v44-nav button').filter({ hasText: 'Activities' }).click();
   await page.getByRole('button', { name: /Skilling/ }).click();
-  await page.getByRole('button', { name: /Woodcutting/ }).last().click();
+  await page.getByRole('button', { name: /Gathering/ }).last().click();
   await page.getByRole('button', { name: /Woodcutting/ }).last().click();
   await page.locator("button[onclick=\"startIdle('greenwake_sapling')\"]").click();
   expect(await page.evaluate(() => s.idle.activityId)).toBe('greenwake_sapling');

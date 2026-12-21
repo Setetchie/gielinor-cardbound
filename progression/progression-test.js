@@ -10,12 +10,12 @@
   window.shred=function(id){
     const card=B[id];
     if(!card||cbStandardCount(id)<2)return toast('No duplicate standard copies to shred');
-    s.owned[id]--;s.fragments[card.rarity]=(Number(s.fragments[card.rarity])||0)+1;
+    s.owned[id]--;s.fragments=(Number(s.fragments)||0)+1;
     save();render();toast(`Shredded ${card.name}`);
   };
   window.shredAllDuplicates=function(){
     let total=0;
-    for(const card of C){const duplicates=Math.max(0,cbStandardCount(card.id)-1);if(duplicates){s.owned[card.id]-=duplicates;s.fragments[card.rarity]=(Number(s.fragments[card.rarity])||0)+duplicates;total+=duplicates;}}
+    for(const card of C){const duplicates=Math.max(0,cbStandardCount(card.id)-1);if(duplicates){s.owned[card.id]-=duplicates;s.fragments=(Number(s.fragments)||0)+duplicates;total+=duplicates;}}
     save();render();toast(total?`Shredded ${total} standard duplicate cards`:'No standard duplicates to shred');
   };
   const originalReward=window.rewardFor;
@@ -23,7 +23,12 @@
   window.rewardFor=function(activity){return Number((originalReward.apply(this,arguments)*(foilActivity(activity)?1.05:1)*(s.testingBoost10x?10:1)).toFixed(4))};
   let settlingFoilActivity=false;
   const originalXp=window.xp;
-  window.xp=function(kind,amount){return originalXp.call(this,kind,Number((amount*(settlingFoilActivity?1.05:1)*(s.testingBoost10x?10:1)).toFixed(4)))};
+  window.xp=function(kind,amount){
+    const gain=Number((amount*(settlingFoilActivity?1.05:1)*(s.testingBoost10x?10:1)).toFixed(4));
+    const parent=['Melee','Ranged','Magic'].includes(kind)?'Combat':['Trails','Caravans','Sailing'].includes(kind)?'Travel':['Artisanry','Construction','Shipbuilding'].includes(kind)?'Craftsmanship':null;
+    if(parent)originalXp.call(this,parent,gain);
+    return originalXp.call(this,kind,gain);
+  };
   const originalSettle=window.settleIdle;
   window.settleIdle=function(){
     const previous=settlingFoilActivity;
@@ -44,7 +49,7 @@
       if(content){
         const panel=document.createElement('section');
         panel.className='panel';
-        panel.innerHTML=`<h3>Progression testing</h3><p>Greenwake test build. Later Regions are still in development.</p><button id="cb-test-boost" type="button" aria-pressed="${!!s.testingBoost10x}" onclick="cbToggleTestingBoost()">10× XP and Pack Points: ${s.testingBoost10x?'On':'Off'}</button><p class="muted">Testing only. The boost does not change action speed or pack odds. This build uses a separate save.</p>`;
+        panel.innerHTML=`<h3>Progression testing</h3><p>Multi-Region progression test. Names and balance are still in development.</p><button id="cb-test-boost" type="button" aria-pressed="${!!s.testingBoost10x}" onclick="cbToggleTestingBoost()">10× XP and Pack Points: ${s.testingBoost10x?'On':'Off'}</button><p class="muted">Testing only. The boost does not change action speed or pack odds. This build uses a separate save.</p>`;
         content.prepend(panel);
       }
     }
