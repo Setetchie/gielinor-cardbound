@@ -1,0 +1,48 @@
+.cb-restored{--bg:#091816;--panel:#122d29;--panel2:#0e211e;--line:#3a5145;--gold:#ecc77f;--muted:#b1c6b8;--text:#f5edd8;background:#081614}
+.cb-restored body{min-height:100vh;background:#081614;background-image:radial-gradient(ellipse at top,#1d3931,#081614 76%);color:var(--text)}
+.cb-restored #cardbound-build-stamp{position:static!important;display:block;width:max-content;max-width:90%;margin:16px auto;font-size:10px!important;opacity:.75!important}
+.cb-restored .top,.cb-restored .v44-nav{background:#0c201e;border-color:#445747}
+.cb-restored .v44-nav button{background:#18332d;border-color:#3a534a;color:#e1e7d7}
+.cb-restored .v44-nav button.active{background:#e6c487;color:#172823;border-color:#f6d999}
+.cb-restored .panel{background:#132a26;border-color:#455647}
+.cb-restored .cb-owner-activity{background:#102723}
+.cb-restored .cb-owner-skill,.cb-restored .cb-owner-subset,.cb-restored .v44-tile{background:#18332d;border-color:#3a534a}
+.cb-restored .cb-owner-skill>span:first-child,.cb-restored .cb-owner-subset>span:first-child{display:block;width:48px;height:48px;border-radius:8px;overflow:hidden;font-size:0;background:url('../landscapes.png') 0% 0%/305% 305% no-repeat}
+.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Combat'"]>span:first-child,.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Melee'"]>span:first-child{background-position:50% 50%}
+.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Gathering'"]>span:first-child,.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Woodcutting'"]>span:first-child{background-position:50% 0%}
+.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Mining'"]>span:first-child{background-position:100% 0%}
+.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Fishing'"]>span:first-child{background-position:0% 50%}
+.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Sailing'"]>span:first-child,.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Shipbuilding'"]>span:first-child{background-position:100% 50%}
+.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Craftsmanship'"]>span:first-child,.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Artisanry'"]>span:first-child,.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Construction'"]>span:first-child{background-position:50% 100%}
+.cb-restored :is(.cb-owner-skill,.cb-owner-subset)[onclick*="'Huntsmanship'"]>span:first-child{background-image:url('../lore.png');background-position:50% 0%}
+.cb-approved-icon{display:inline-grid;place-items:center;flex:0 0 auto;overflow:hidden;border-radius:8px}
+.cb-approved-art{position:relative;display:grid;place-items:center;width:54px;height:54px;max-width:100%;aspect-ratio:1;background-repeat:no-repeat;background-position:var(--art-x) var(--art-y);background-size:var(--art-size);border-radius:8px;overflow:hidden}
+.cb-approved-art[data-sheet="gear"]{background-image:url('../gear.png')}
+.cb-approved-art[data-sheet="resources"]{background-image:url('../resources.png')}
+.cb-approved-art[data-sheet="creatures"]{background-image:url('../creatures.png')}
+.cb-approved-art[data-sheet="landscapes"]{background-image:url('../landscapes.png')}
+.cb-approved-placeholder{position:absolute;right:2px;bottom:2px;font:700 7px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff4d9;text-shadow:0 1px 3px #00130d;background:#081a15d9;border-radius:99px;padding:3px}
+.v44-feature-card .cb-approved-art,.v44-modal .v44-feature-img.cb-approved-art{width:150px;height:150px}
+.reveal-card .cb-approved-art{width:130px;height:130px}
+.result-card .cb-approved-art{width:68px;height:68px}
+.cb-owner-activity-title .cb-approved-art,.cb-owner-equipped-grid .cb-approved-art{width:44px;height:44px}
+.cb-owner-loadout-items .cb-approved-art{width:30px;height:30px}
+.cb-restored-hero{position:relative;isolation:isolate;overflow:hidden;min-height:180px;display:flex;align-items:flex-end;padding:18px;border:1px solid #88744a;border-radius:17px;background:#173c32 url('../landscapes.png') var(--hero-x) var(--hero-y)/300% 300% no-repeat;margin:0 0 12px}
+.cb-restored-hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#041714 0%,#031513b3 35%,transparent 90%)}
+.cb-restored-hero h2{font:700 clamp(30px,7vw,48px) Georgia,serif;color:#fff4d9;margin:2px 0}
+.cb-restored-hero p{margin:2px 0;color:#e0ede4}
+.cb-restored-hero small{color:#ebce90;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cb-restored-routes{display:grid;gap:8px;margin:0 0 16px}
+.cb-restored-route{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:8px;border:1px solid #455d50;border-radius:13px;background:#142f29;color:#f5edd8}
+.cb-restored-route:disabled{opacity:.65}
+.cb-restored-route .cb-approved-art{width:64px;height:64px;flex:0 0 64px}
+.cb-restored-route b,.cb-restored-route small{display:block}
+.cb-restored-route small{color:#b9d3c5;margin-top:4px}
+.cb-restored-route b{font:700 18px Georgia,serif}
+.cb-restored-map{margin:10px 0 16px;border:1px solid #88744a;border-radius:14px;overflow:hidden;background:#18342d}
+.cb-restored-map-graphic{position:relative}
+.cb-restored-map img{display:block;width:100%;height:auto}
+.cb-restored-fog{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 98% 0,#c7d8d9 0 9%,#e8eeeecc 12%,transparent 19%),radial-gradient(ellipse at 0 100%,#e8eeed 0 13%,#c3d8d7b0 17%,transparent 25%)}
+.cb-restored-map figcaption{padding:8px 10px;color:#d5e5d7;font-size:12px}
+.cb-restored-banner{height:145px;border-radius:14px;margin-bottom:12px;display:flex;align-items:end;overflow:hidden;border:1px solid #88744a;background-image:linear-gradient(0deg,#041714db,transparent 75%),url('../lore.png');background-size:100% 100%,300% 300%;background-position:center,var(--banner-x) var(--banner-y)}
+.cb-restored-banner strong{font:700 28px Georgia,serif;color:#fff4d9;padding:12px}

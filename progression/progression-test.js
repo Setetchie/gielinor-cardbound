@@ -50,7 +50,8 @@
         const panel=document.createElement('section');
         panel.className='panel';
         panel.innerHTML=`<h3>Progression testing</h3><p>Multi-Region progression test. Names and balance are still in development.</p><button id="cb-test-boost" type="button" aria-pressed="${!!s.testingBoost10x}" onclick="cbToggleTestingBoost()">10× XP and Pack Points: ${s.testingBoost10x?'On':'Off'}</button><p class="muted">Testing only. The boost does not change action speed or pack odds. This build uses a separate save.</p>`;
-        content.prepend(panel);
+        const hero=content.querySelector('.cb-restored-hero');
+        if(hero)hero.insertAdjacentElement('afterend',panel);else content.prepend(panel);
       }
     }
     return result;

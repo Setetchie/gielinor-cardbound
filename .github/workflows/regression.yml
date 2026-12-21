@@ -81,6 +81,10 @@ jobs:
             spec: tests/regions-progression.spec.js
             grep: '.*'
             executions: 650
+          - name: staged-art-restoration
+            spec: tests/art-restoration.spec.js
+            grep: '.*'
+            executions: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

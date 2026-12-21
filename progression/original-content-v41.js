@@ -2,8 +2,8 @@
 (function(){
 if(!window.CARDBOUND_ORIGINAL_MODE)return;
 window.CARDBOUND_VERSION='v46-greenwake';
-window.CARDBOUND_BUILD='2026-12-20.regions-development';
-window.CARDBOUND_BUILD_NOTE='Staged multi-region development build';
+window.CARDBOUND_BUILD='2026-12-20.regions-art-restored';
+window.CARDBOUND_BUILD_NOTE='Staged multi-region build with restored illustrations';
 window.CARDBOUND_ORIGINAL_REGION='Greenwake Frontier';
 
 const cards=[];

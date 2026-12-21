@@ -4,7 +4,7 @@
 
 Setetchie requested a concrete first pass of the additional Regions and their cards for later review. This document records working implementation choices, not finalized names, story, values, odds, art, Raid mechanics, or Pets. The current design authority remains the original content-development handoff, decision ledger, and linear Region architecture in the original checkout; this working sheet does not supersede them.
 
-The staged prototype introduces Stoneveil Range (Mountain), Tidemark Reach (Coast), and Wildtrace Expanse (later Huntsmanship) as **working names**. The intended order is Greenwake, Mountain, Coast, then the working Huntsmanship Region. Exploration is a lightweight investigation view, not the finished map. Original glyphs are placeholders, not production illustrations. The current Region sizes, reward values, 10% regional combat affinity, 5% foil benefit, and Pack weights are test values.
+The staged prototype introduces Stoneveil Range (Mountain), Tidemark Reach (Coast), and Wildtrace Expanse (later Huntsmanship) as **working names**. The intended order is Greenwake, Mountain, Coast, then the working Huntsmanship Region. Exploration is a lightweight investigation view, not the finished map. Existing illustrations from the Regional Trails build are restored where they have a matching established use; newer cards without their own matched art use marked shared illustrations. See `docs/ARTWORK_PRESERVATION_2026-12-20.md`. The current Region sizes, reward values, 10% regional combat affinity, 5% foil benefit, and Pack weights are test values.
 
 ## Rules retained
 

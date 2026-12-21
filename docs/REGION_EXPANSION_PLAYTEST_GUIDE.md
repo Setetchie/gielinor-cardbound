@@ -1,9 +1,9 @@
 # Cardbound multi-Region development playtest
 
-**Build:** `2026-12-20.regions-development`
+**Build:** `2026-12-20.regions-art-restored`
 **Test URL:** https://setetchie.github.io/gielinor-cardbound/progression/
 
-This is a first working pass for Setetchie to review. Stoneveil Range, Tidemark Reach, and Wildtrace Expanse are working names. Numbers, card art, costs, and effects are provisional. The previous Greenwake tester save remains compatible. On a new save, only Greenwake is unlocked; the new Regions appear in World as locked. Enable the 10x test switch on Home to speed up XP and Pack Points if desired. It does not speed up action timers or change Pack odds.
+This is a first working pass for Setetchie to review. Stoneveil Range, Tidemark Reach, and Wildtrace Expanse are working names. Numbers, newer card art, costs, and effects are provisional. The previous Greenwake tester save remains compatible. On a new save, only Greenwake is unlocked; the new Regions appear in World as locked. Enable the 10x test switch on Home to speed up XP and Pack Points if desired. It does not speed up action timers or change Pack odds.
 
 ## From Greenwake to Mountain
 
